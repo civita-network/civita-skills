@@ -1,0 +1,56 @@
+{
+  "geometry_type_id": "GLOB-GEO0000",
+  "name": "{{geometry_name}}",
+  "version": "1.0.0",
+  "display_name": "{{Display Name}}",
+  "description": "{{One or two sentences defining the geometry family and its distinguishing features.}}",
+  "reference_system": {
+    "type": "right_handed_cartesian",
+    "figure": {
+      "path": "figures/geometries/generated/{{geometry_name}}.svg"
+    },
+    "origin": "{{Identifiable point marked O in the figure, with the extent of the solid relative to O where helpful.}}",
+    "x_axis": "{{Geometric meaning of the positive x direction.}}",
+    "y_axis": "{{Geometric meaning of the positive y direction.}}",
+    "z_axis": "{{Geometric meaning of the positive z direction.}}",
+    "notes": "{{OPTIONAL. Remove this field if it is not needed.}}"
+  },
+  "parameters": [
+    {
+      "name": "{{numerical_parameter_name}}",
+      "required": true,
+      "type": "number",
+      "unit": "mm",
+      "description": "{{What the dimension measures, along which local axis, and from which reference feature.}}",
+      "exclusiveMinimum": 0
+    },
+    {
+      "name": "{{optional_categorical_parameter_name}}",
+      "required": false,
+      "type": "string",
+      "enum": [
+        "{{first_value}}",
+        "{{second_value}}"
+      ],
+      "default": "{{first_value}}",
+      "description": "{{OPTIONAL EXAMPLE. Remove this parameter if the geometry has no categorical parameter.}}"
+    }
+  ],
+  "derived_parameters": [
+    {
+      "name": "{{derived_parameter_name}}",
+      "type": "number",
+      "unit": "mm",
+      "description": "{{OPTIONAL. Quantity computed from numerical independent parameters. Remove this array if there is none.}}",
+      "expression": "{{0.5 * numerical_parameter_name}}",
+      "exclusiveMinimum": 0
+    }
+  ],
+  "geometric_constraints": [
+    {
+      "left": "{{expression}}",
+      "operator": "<",
+      "right": "{{expression}}"
+    }
+  ]
+}

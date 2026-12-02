@@ -1,0 +1,150 @@
+% =============================================================================
+% CIVITA Geometry Authoring Skill v0.1.0: TikZ SOURCE TEMPLATE (not a geometry)
+% Copyright (c) 2026-present CIVITA contributors. MIT License (see the skill
+% README.md).
+%
+% This template shows only the source organization used by the approved CIVITA
+% geometry figures: shared style import, construction values, admissibility
+% checks, one set of local points, and the four mandatory panels. The
+% placeholder block, the parameter names written in capitals (PARAM_X, PARAM_Y,
+% PARAM_Z), and every placement value are placeholders. Replace them with the
+% confirmed candidate geometry. The authoritative rules are in
+% geometry_figure_design_standard.json and civita_geometry_style.tex in
+% https://github.com/civita-network/civita-schema. This template sets no
+% graphical or scientific standard of its own.
+% =============================================================================
+%
+% Candidate geometry GLOB-GEO0000 v1.0.0, {{display_name}}. GLOB-GEO0000 is a
+% provisional candidate identifier, not an allocated CIVITA identifier. The
+% geometry definition and local frame follow geometry.json; the graphical
+% presentation follows the CIVITA Geometry Figure Design Standard.
+% Build next to civita_geometry_style.tex with
+%   pdflatex -halt-on-error -no-shell-escape -interaction=nonstopmode geometry.tex
+%   pdftocairo -svg geometry.pdf geometry.svg
+%
+% Local frame: {{origin, positive x, y, z, as in geometry.json}}.
+% Dimension meanings:
+%   {{parameter_name}}  {{what it measures, along which axis, from where}}
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+% Load further TikZ libraries (for example calc or 3d) only when needed.
+\input{civita_geometry_style.tex}
+\pdfinfoomitdate=1
+
+% --- Representative construction values in mm (never printed) ---------------
+% One macro per numerical independent parameter. The values must satisfy every
+% bound and geometric constraint in geometry.json. Labels stay symbolic.
+\newcommand{\GeoParamX}{150} % PLACEHOLDER: extent along x
+\newcommand{\GeoParamY}{50}  % PLACEHOLDER: extent along y
+\newcommand{\GeoParamZ}{60}  % PLACEHOLDER: extent along z
+
+% --- Derived quantities -------------------------------------------------------
+% Compute each derived parameter with the same expression as geometry.json,
+% for example \pgfmathsetmacro{\GeoDerived}{0.5*\GeoParamX}. Name construction
+% values that are not library parameters as such in a comment.
+
+% --- Admissibility checks -----------------------------------------------------
+% Stop compilation when the representative values violate a bound or a
+% geometric constraint of geometry.json.
+\newcommand{\GeoRequire}[2]{%
+  \pgfmathparse{(#1)?1:0}%
+  \ifnum\pgfmathresult=0
+    \PackageError{civita-candidate}{Violated constraint: #2}{Check the representative values.}%
+  \fi}
+\GeoRequire{\GeoParamX>0 && \GeoParamY>0 && \GeoParamZ>0}{PLACEHOLDER: all dimensions > 0}
+
+% --- Local points shared by all four projections ------------------------------
+% Define each feature point once in local (x,y,z) coordinates. Every panel
+% projects these same points.
+\newcommand{\GeoPoints}{%
+  \coordinate (geo-o) at (0,0,0);
+  \coordinate (geo-x) at (\GeoParamX,0,0);
+  \coordinate (geo-y) at (0,\GeoParamY,0);
+  \coordinate (geo-z) at (0,0,\GeoParamZ);
+  \coordinate (geo-xy) at (\GeoParamX,\GeoParamY,0);
+  \coordinate (geo-xz) at (\GeoParamX,0,\GeoParamZ);
+  \coordinate (geo-yz) at (0,\GeoParamY,\GeoParamZ);
+  \coordinate (geo-xyz) at (\GeoParamX,\GeoParamY,\GeoParamZ);
+  \coordinate (axis-x) at (\GeoAxisLength,0,0);
+  \coordinate (axis-y) at (0,\GeoAxisLength,0);
+  \coordinate (axis-z) at (0,0,\GeoAxisLength);
+}
+
+% --- Scales -------------------------------------------------------------------
+% One orthographic scale shared by panels (b), (c), and (d). The isometric view
+% may use its own uniform scale. Isometric basis for the viewing direction
+% (-1,-1,-1) with +z projected upward:
+\newcommand{\GeoOrthoScale}{.62}
+\newcommand{\GeoIsoScale}{.60}
+\newcommand{\GeoAxisLength}{26}
+\pgfmathsetmacro{\GeoIsoHorizontal}{\GeoIsoScale/sqrt(2)}
+\pgfmathsetmacro{\GeoIsoDown}{\GeoIsoScale/sqrt(6)}
+\pgfmathsetmacro{\GeoIsoUp}{2*\GeoIsoDown}
+
+\begin{document}
+\begin{tikzpicture}[civita/figure]
+  \CivitaCanvas
+
+  \begin{CivitaPanel}{1}{1}{(a) 3D View}
+    % Viewing direction (-1,-1,-1), +z upward. Fill visible faces, draw visible
+    % edges, then hidden edges. Show O and arrows for all three positive axes.
+    \begin{scope}[shift={(108,72)},x={(-\GeoIsoHorizontal pt,-\GeoIsoDown pt)},
+      y={(\GeoIsoHorizontal pt,-\GeoIsoDown pt)},z={(0pt,\GeoIsoUp pt)}]
+      \GeoPoints
+      \path[civita/front] (geo-y) -- (geo-xy) -- (geo-xyz) -- (geo-yz) -- cycle;
+      \path[civita/side] (geo-x) -- (geo-xy) -- (geo-xyz) -- (geo-xz) -- cycle;
+      \path[civita/end] (geo-z) -- (geo-xz) -- (geo-xyz) -- (geo-yz) -- cycle;
+      \draw[civita/edge] (geo-x) -- (geo-xz) -- (geo-z) -- (geo-yz)
+        -- (geo-y) -- (geo-xy) -- cycle;
+      \draw[civita/edge] (geo-xyz) -- (geo-xz) (geo-xyz) -- (geo-yz)
+        (geo-xyz) -- (geo-xy);
+      \draw[civita/hidden] (geo-o) -- (geo-x) (geo-o) -- (geo-y) (geo-o) -- (geo-z);
+    \end{scope}
+    \CivitaAxis{geo-o}{axis-x}{north west}{x}
+    \CivitaAxis{geo-o}{axis-y}{south west}{y}
+    \CivitaAxis{geo-o}{axis-z}{west}{z}
+    \CivitaOrigin[yshift=-5pt]{geo-o}{north}
+  \end{CivitaPanel}
+
+  \begin{CivitaPanel}{1}{2}{(b) x-y View}
+    % Viewing direction (0,0,-1): +x to the right, +y upward.
+    \begin{scope}[shift={(42,58)},x={(\GeoOrthoScale pt,0pt)},
+      y={(0pt,\GeoOrthoScale pt)},z={(0pt,0pt)}]
+      \GeoPoints
+      \draw[civita/edge] (geo-o) rectangle (geo-xy);
+    \end{scope}
+    \CivitaHorizontalDimension{geo-o}{geo-x}{44}{\CivitaParameter{PARAM_X}}
+    \CivitaAxis{geo-o}{axis-x}{south west}{x}
+    \CivitaAxis{geo-o}{axis-y}{west}{y}
+    \CivitaOrigin{geo-o}{north east}
+  \end{CivitaPanel}
+
+  \begin{CivitaPanel}{2}{1}{(c) x-z View}
+    % Viewing direction (0,1,0): +x to the right, +z upward.
+    \begin{scope}[shift={(54,40)},x={(\GeoOrthoScale pt,0pt)},
+      y={(0pt,0pt)},z={(0pt,\GeoOrthoScale pt)}]
+      \GeoPoints
+      \draw[civita/edge] (geo-o) rectangle (geo-xz);
+    \end{scope}
+    \CivitaVerticalDimension{geo-o}{geo-z}{42}{left=1pt,rotate=90,anchor=south}{\CivitaParameter{PARAM_Z}}
+    \CivitaAxis{geo-o}{axis-x}{south west}{x}
+    \CivitaAxis{geo-o}{axis-z}{west}{z}
+    \CivitaOrigin{geo-o}{north east}
+  \end{CivitaPanel}
+
+  \begin{CivitaPanel}{2}{2}{(d) y-z View}
+    % Viewing direction (-1,0,0): +y to the right, +z upward.
+    \begin{scope}[shift={(74,40)},x={(0pt,0pt)},
+      y={(\GeoOrthoScale pt,0pt)},z={(0pt,\GeoOrthoScale pt)}]
+      \GeoPoints
+      \draw[civita/edge] (geo-o) rectangle (geo-yz);
+    \end{scope}
+    \CivitaHorizontalDimension{geo-o}{geo-y}{24}{\CivitaParameter{PARAM_Y}}
+    \CivitaAxis{geo-o}{axis-y}{south west}{y}
+    \CivitaAxis{geo-o}{axis-z}{west}{z}
+    \CivitaOrigin{geo-o}{north east}
+  \end{CivitaPanel}
+\end{tikzpicture}
+\end{document}
