@@ -8,15 +8,15 @@ This repository maintains each skill's instructions and templates. Distribution 
 
 ## Skills
 
-| Skill | Version | Status | Purpose |
+| Skill | Version | Status | Distribution |
 | --- | --- | --- | --- |
-| [`geometry-authoring`](skills/geometry-authoring/) | 0.2.0 | Pre-release | Prepare a candidate CIVITA generic geometry contribution ZIP with a four-view TikZ figure, scientific provenance, and verification results. |
+| [`geometry-authoring`](skills/geometry-authoring/) | 0.2.0 | Public preview | [Download and provenance](skills/geometry-authoring/README.md#distribution-history) |
 
 See each skill's `README.md` for use, installation, and how to assemble its contributor ZIP.
 
 ## Status
 
-The skills are in pre-release development. Publication on the `main` branch is not a formal release, does not scientifically approve the skills, and does not approve them for unrestricted community distribution. Files generated with a skill are candidate contributions until CIVITA maintainers have scientifically reviewed and approved them.
+CIVITA skills are in pre-release development. The Geometry Authoring Skill public preview is available for scientific evaluation. Files generated with a skill are candidate contributions until CIVITA maintainers have scientifically reviewed and approved them.
 
 ## Licensing
 

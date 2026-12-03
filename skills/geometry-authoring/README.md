@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Skill name | `geometry-authoring` |
-| Version | 0.2.0, pre-release |
+| Version | 0.2.0, public preview |
 | Scope | Candidate generic geometry types and four-view TikZ figures |
 | Contributor distribution | Self-contained ZIP compatible with the [Agent Skills specification](https://agentskills.io/specification) |
 
@@ -11,7 +11,7 @@ The skill checks whether both CIVITA geometry libraries already cover the reques
 
 ## Use the ZIP
 
-Use `civita-geometry-authoring-v0.2.0.zip` in an environment capable of extracting, inspecting, and generating ZIP archives. In an LLM conversation with those capabilities, attach the complete archive and describe the geometry. For a compatible Agent Skills client, upload the same archive if it accepts ZIPs, or extract it and install the complete `geometry-authoring/` directory as the client instructs. Keep the directory name unchanged and retain all resources. See the [client directory](https://agentskills.io/clients).
+Download [`civita-geometry-authoring-v0.2.0.zip`](https://raw.githubusercontent.com/civita-network/civita-skills/a4847fb19e50a19cc17ef7d638d2cfe72e0af358/skills/geometry-authoring/distribution/civita-geometry-authoring-v0.2.0.zip) and use it in an environment capable of extracting, inspecting, and generating ZIP archives. In an LLM conversation with those capabilities, attach the complete archive and describe the geometry. For a compatible Agent Skills client, upload the same archive if it accepts ZIPs, or extract it and install the complete `geometry-authoring/` directory as the client instructs. Keep the directory name unchanged and retain all resources. See the [client directory](https://agentskills.io/clients).
 
 Start with `SOURCE.md` for the exact revisions, inventory, and licensing. [SKILL.md](SKILL.md) is the maintained source on GitHub. Contributor distribution uses the assembled archive containing the reference material and validator. Read [Authoritative sources](references/authoritative-sources.md) for the exact validation commands.
 
@@ -23,15 +23,23 @@ A completed contribution is named `civita_geometry_<geometry_name>.zip`. Its ess
 - **Figure verification.** The bundled style and approved TikZ sources are reference resources. Building a candidate requires LaTeX with TikZ, `standalone`, and Latin Modern fonts. SVG conversion uses Poppler's `pdftocairo`. Graphical inspection requires a viewer. Report which checks actually ran.
 - **Scientific verification.** Confirm the complete definition with the researcher, inspect limiting cases and other admissibility requirements, and report what the current validators can enforce. Candidate structural and semantic checks work without rendered reference figures or Git history. Formal scientific approval follows CIVITA review.
 
+## Distribution history
+
+| Version | Published | Status | ZIP | Size | SHA-256 | Skill source commit | Scientific specification commit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.2.0 | December 2, 2026 | Public preview, pre-release | [Download ZIP](https://raw.githubusercontent.com/civita-network/civita-skills/a4847fb19e50a19cc17ef7d638d2cfe72e0af358/skills/geometry-authoring/distribution/civita-geometry-authoring-v0.2.0.zip) | 645,799 bytes | `c2a720948a2eef6461a9b78d4b8f8142334a140440405a28ff66b5be8d1260bf` | [`2cfbe8e`](https://github.com/civita-network/civita-skills/commit/2cfbe8ea5c2c58ea3756691895555cbfb6518d55) | [`ec6e381`](https://github.com/civita-network/civita-schema/commit/ec6e381f85d6ed24cbb9e47b8ed070616954d7e0) |
+
+This public preview is available for broader scientific evaluation. Each row identifies the shipped ZIP by an immutable archive commit and records the separate source commits from its `SOURCE.md`.
+
 ## Periodically assemble the distribution
 
 1. Select published commits from the `main` branches of [civita-skills](https://github.com/civita-network/civita-skills) and [civita-schema](https://github.com/civita-network/civita-schema). Confirm that the skill's guidance agrees with the selected schema revision, including the documented candidate command. Refreshing the references alone preserves the skill version when compatible.
-2. Export `skills/geometry-authoring/` from the selected skill commit to a clean staging directory, keeping `geometry-authoring/` as the archive root. Under it, create `references/civita-schema/`. From the selected schema commit, copy byte-for-byte the files in [the bundled file inventory](references/authoritative-sources.md), including the seven approved TikZ sources, the shared style, and license notices. Copy source bytes from Git, for example with `git archive`. The scope is limited to files needed for authoring and candidate validation.
+2. Export the skill source files from `skills/geometry-authoring/` at the selected commit to a clean staging directory. Exclude `distribution/` itself, keeping `geometry-authoring/` as the archive root. Under it, create `references/civita-schema/`. From the selected schema commit, copy byte-for-byte the files in [the bundled file inventory](references/authoritative-sources.md), including the seven approved TikZ sources, the shared style, and license notices. Copy source bytes from Git, for example with `git archive`. The scope is limited to files needed for authoring and candidate validation.
 3. With Node.js 24 LTS and npm, run `npm ci --include=dev --ignore-scripts` in the staged `references/civita-schema/` directory. Keep the six locked npm packages and their licenses in `node_modules/` for offline use. Omit the dependency maintainers' CI files, tests, and benchmarks from the ZIP. Keep the authoritative `package.json` and `package-lock.json` byte-for-byte.
 4. Write `SOURCE.md` in the staged skill root with the skill version, both repository URLs and full commits, the assembly date, the complete relative-path inventory of authoritative files, and all applicable license and attribution information. Record the locked package names, versions, and notice locations when bundled.
 5. From the staging parent, create a new ZIP using `zip -r civita-geometry-authoring-v0.2.0.zip geometry-authoring`. Extract it in a fresh directory. Check its single root, inventory, license notices, ZIP integrity, and byte-for-byte correspondence with the selected commits. Check that only the approved scientific and technical resources are present, with source figures only. Execute official candidate and instance validation from the extracted ZIP. Record its path, size, and SHA-256.
 
-Use a review copy of the assembled ZIP for scientific evaluation. The pre-release skill version is independent of the version and Git revision of the library, schema, and figure design standard. Provide feedback through [GitHub issues](https://github.com/civita-network/civita-skills/issues) using material authorized for public sharing.
+Publish approved ZIPs under this skill’s `distribution/` directory. Add a history row with the immutable download URL, date, status, size, checksum, and both source commits. Keep earlier rows and their pinned URLs when versions change or scientific references are refreshed. The pre-release skill version is independent of the version and Git revision of the library, schema, and figure design standard. Provide feedback through [GitHub issues](https://github.com/civita-network/civita-skills/issues) using material authorized for public sharing.
 
 ## Licensing
 
