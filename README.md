@@ -2,17 +2,17 @@
 
 The repository contains CIVITA skills used to perform various operations with users' LLM of choice.
 
-Each skill lives in its own directory under [`skills/`](skills/) and follows the open [Agent Skills specification](https://agentskills.io/specification). Every skill is versioned independently and can be distributed on its own, without installing other CIVITA skills. The `SKILL.md` file of each skill also works as standalone Markdown instructions that can be uploaded into a general-purpose LLM conversation.
+Each skill lives in its own directory under [`skills/`](skills/) and follows the open [Agent Skills specification](https://agentskills.io/specification). Every skill is versioned independently. Contributors use self-contained ZIP packages in environments that can extract, inspect, and create ZIP archives.
 
-Skills contain procedural instructions and templates only. The authoritative CIVITA scientific specifications remain in their own repositories, such as [`civita-schema`](https://github.com/civita-network/civita-schema). Each skill directs the LLM to read those specifications.
+This repository maintains each skill's instructions and templates. Distribution ZIPs add unmodified copies of relevant authoritative specifications and validation resources from a documented revision. Scientific definitions are maintained in their authoritative repositories, such as [`civita-schema`](https://github.com/civita-network/civita-schema).
 
 ## Skills
 
 | Skill | Version | Status | Purpose |
 | --- | --- | --- | --- |
-| [`geometry-authoring`](skills/geometry-authoring/) | 0.1.0 | Pre-release | Prepare a candidate CIVITA generic geometry definition (`geometry.json`) and its four-view LaTeX TikZ figure (`geometry.tex`). |
+| [`geometry-authoring`](skills/geometry-authoring/) | 0.2.0 | Pre-release | Prepare a candidate CIVITA generic geometry contribution ZIP with a four-view TikZ figure, scientific provenance, and verification results. |
 
-See each skill's `README.md` for usage and installation instructions.
+See each skill's `README.md` for use, installation, and how to assemble its contributor ZIP.
 
 ## Status
 

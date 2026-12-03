@@ -3,104 +3,46 @@
 | Field | Value |
 | --- | --- |
 | Skill name | `geometry-authoring` |
-| Version | 0.1.0 (pre-release; recorded in the `metadata.version` field of [`SKILL.md`](SKILL.md)) |
-| Status | Preliminary functional implementation for manual scientific evaluation. Not a formal release. |
-| Scope | Candidate **generic** geometry types for the CIVITA Generic Geometry Library. Standardized geometry authoring is out of scope. |
-| Format | [Agent Skills](https://agentskills.io/specification) package and standalone Markdown |
+| Version | 0.2.0, pre-release |
+| Scope | Candidate generic geometry types and four-view TikZ figures |
+| Contributor distribution | Self-contained ZIP compatible with the [Agent Skills specification](https://agentskills.io/specification) |
 
-The skill helps researchers use their preferred LLM to prepare a candidate CIVITA generic geometry: a geometry definition (`geometry.json`) that follows the existing entry structure of [`geometry_library.schema.json`](https://github.com/civita-network/civita-schema/blob/main/geometry_library.schema.json), and an editable four-view LaTeX TikZ figure (`geometry.tex`) that follows the [CIVITA Geometry Figure Design Standard](https://github.com/civita-network/civita-schema/blob/main/geometry_figure_design_standard.json) and imports the shared CIVITA TikZ style. When the environment can compile LaTeX, the skill also produces `geometry.pdf` and `geometry.svg`.
+The skill checks whether both CIVITA geometry libraries already cover the request, asks the researcher to confirm the complete definition, and prepares a candidate geometry, four-view figure, and verification package. It uses the authoritative geometry rules and the official validator bundled at a recorded revision. The researcher reviews the contribution ZIP before submission and CIVITA maintainers decide scientific approval.
 
-The skill guides the researcher through ten steps: interpret the input, check whether the geometry already exists, establish the parametrization, define the local reference system, obtain the researcher's scientific confirmation, generate the two files, inspect their consistency, compile and inspect the figure when possible, and deliver the files with a report of the checks.
+## Use the ZIP
 
-> **Candidate contributions only.** Generated files use the provisional identifier `GLOB-GEO0000` and version `1.0.0`. They are not CIVITA definitions until CIVITA maintainers have scientifically reviewed and approved them. Maintainers assign the definitive identifier, version, name, and figure path. The skill does not modify the CIVITA libraries and does not submit anything.
+Use `civita-geometry-authoring-v0.2.0.zip` in an environment capable of extracting, inspecting, and generating ZIP archives. In an LLM conversation with those capabilities, attach the complete archive and describe the geometry. For a compatible Agent Skills client, upload the same archive if it accepts ZIPs, or extract it and install the complete `geometry-authoring/` directory as the client instructs. Keep the directory name unchanged and retain all resources. See the [client directory](https://agentskills.io/clients).
 
-## Contents
+Start with `SOURCE.md` for the exact revisions, inventory, and licensing. [SKILL.md](SKILL.md) is the maintained source on GitHub. Contributor distribution uses the assembled archive containing the reference material and validator. Read [Authoritative sources](references/authoritative-sources.md) for the exact validation commands.
 
-```
-geometry-authoring/
-├── SKILL.md                              Complete skill instructions (also usable alone)
-├── README.md                             This file
-├── references/
-│   ├── authoritative-sources.md          The CIVITA files the skill relies on, and their roles
-│   └── authoring-examples.md             What each approved CIVITA geometry illustrates
-└── assets/
-    ├── geometry-template.json            Structure of one candidate entry, with placeholders
-    └── geometry-template.tex             Structure of a four-view TikZ source, with placeholders
-```
+A completed contribution is named `civita_geometry_<geometry_name>.zip`. Its essential files are `geometry.json`, `geometry.tex`, `INTERACTION.md`, and `REPORT.md`. It also carries the official style used, rendered figures when available, relevant original researcher inputs, and the actual verification records. The archive is the planned New Geometry input once CIVITA intake supports it. Current Website intake uses a pinned pre-refinement validator and rejects candidates using `integer` or `<=`.
 
-The scientific specifications are not copied into the skill. The skill directs the LLM to the current files in [`civita-network/civita-schema`](https://github.com/civita-network/civita-schema).
+## Runtime and verification
 
-## Using the skill
+- **Official validation.** Run the bundled candidate procedure when execution is available, using Node.js 24 LTS, Ajv 8.20.0, and ajv-formats 3.0.1. The package includes the locked JavaScript dependencies for local resolution without internet access. If the host omits them, use `npm ci` with the bundled lockfile when installation is available. Record any runtime or dependency failure as incomplete validation.
+- **Figure verification.** The bundled style and approved TikZ sources are reference resources. Building a candidate requires LaTeX with TikZ, `standalone`, and Latin Modern fonts. SVG conversion uses Poppler's `pdftocairo`. Graphical inspection requires a viewer. Report which checks actually ran.
+- **Scientific verification.** Confirm the complete definition with the researcher, inspect limiting cases and other admissibility requirements, and report what the current validators can enforce. Candidate structural and semantic checks work without rendered reference figures or Git history. Formal scientific approval follows CIVITA review.
 
-### Option A: standalone Markdown in any LLM conversation
+## Periodically assemble the distribution
 
-This option works in any general-purpose LLM chat, whether or not it supports skills.
+1. Select published commits from the `main` branches of [civita-skills](https://github.com/civita-network/civita-skills) and [civita-schema](https://github.com/civita-network/civita-schema). Confirm that the skill's guidance agrees with the selected schema revision, including the documented candidate command. Refreshing the references alone preserves the skill version when compatible.
+2. Export `skills/geometry-authoring/` from the selected skill commit to a clean staging directory, keeping `geometry-authoring/` as the archive root. Under it, create `references/civita-schema/`. From the selected schema commit, copy byte-for-byte the files in [the bundled file inventory](references/authoritative-sources.md), including the seven approved TikZ sources, the shared style, and license notices. Copy source bytes from Git, for example with `git archive`. The scope is limited to files needed for authoring and candidate validation.
+3. With Node.js 24 LTS and npm, run `npm ci --include=dev --ignore-scripts` in the staged `references/civita-schema/` directory. Keep the six locked npm packages and their licenses in `node_modules/` for offline use. Keep the authoritative `package.json` and `package-lock.json` byte-for-byte.
+4. Write `SOURCE.md` in the staged skill root with the skill version, both repository URLs and full commits, the assembly date, the complete relative-path inventory of authoritative files, and all applicable license and attribution information. Record the locked package names, versions, and notice locations when bundled.
+5. From the staging parent, create a new ZIP using `zip -r civita-geometry-authoring-v0.2.0.zip geometry-authoring`. Extract it in a fresh directory. Check its single root, inventory, license notices, ZIP integrity, and byte-for-byte correspondence with the selected commits. Check that only the approved scientific and technical resources are present, with source figures only. Execute official candidate and instance validation from the extracted ZIP. Record its path, size, and SHA-256.
 
-1. Download [`SKILL.md`](https://raw.githubusercontent.com/civita-network/civita-skills/main/skills/geometry-authoring/SKILL.md).
-2. Start a new conversation and upload `SKILL.md`, or paste its contents.
-3. Start the task, for example:
-
-   > Use the attached CIVITA Geometry Authoring Skill. I want to define a new generic geometry for CIVITA: a hollow circular cylinder (tube) used for torsion tests. A sketch is attached.
-
-4. Attach any material you have: a description, sketch, technical drawing, figure, photograph, or draft JSON or TikZ.
-5. **If the LLM cannot access GitHub**, download these files from [`civita-schema`](https://github.com/civita-network/civita-schema) and upload them as well:
-   - `geometry_library.schema.json`
-   - `geometry_library.json`
-   - `geometry_figure_design_standard.json`
-   - `figures/geometries/tikz/civita_geometry_style.tex`
-   - the TikZ source of the most similar approved geometry, from `figures/geometries/tikz/`
-
-   The LLM reports which authoritative files it could and could not consult.
-
-### Option B: Agent Skills package
-
-Install the complete `geometry-authoring` directory in an environment that supports the open [Agent Skills](https://agentskills.io/) format. Not every LLM environment supports skill installation. Where it is not supported, use Option A.
-
-To obtain the directory, download the repository (**Code → Download ZIP** on GitHub, or `git clone https://github.com/civita-network/civita-skills.git`) and copy `skills/geometry-authoring/`. Keep the directory name `geometry-authoring`, which must match the `name` field in `SKILL.md`.
-
-Installation for specific environments, as documented by each provider when this version was prepared (December 2026). Check the linked documentation for current details.
-
-- **Claude Code** ([documentation](https://code.claude.com/docs/en/skills)). Copy the directory to `~/.claude/skills/geometry-authoring/` (personal, all projects) or to `.claude/skills/geometry-authoring/` inside a project (shared with that project). Claude Code detects new skills automatically. If the skill does not appear, run `/reload-skills`.
-- **Claude apps (claude.ai)** ([Help Center: Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)). Turn on code execution: on individual plans, go to Settings → Capabilities ("Code execution and file creation"). On Team and Enterprise plans, code execution is controlled by organization settings. Create a ZIP archive whose top level contains the `geometry-authoring` folder, not the bare files. Then open Customize → Skills, choose **+** → **Create skill** → **Upload a skill**, and upload the ZIP. Plan availability and menu names are described in the Help Center.
-- **Claude API** ([documentation](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)). Upload the skill through the Skills API (`/v1/skills`). Skills on the API run without network access, so provide the authoritative CIVITA files to the conversation.
-- **OpenAI Codex and other Agent Skills clients.** Many agents support the Agent Skills format; see the [list of compatible clients](https://agentskills.io/clients). Install the directory where your client's official documentation specifies. For Codex, see the [Codex skills documentation](https://developers.openai.com/codex/skills). The installation locations of these clients were not verified for this version.
-
-After installation, describe your geometry task. The skill activates when a request matches its description, or you can ask for it by name.
-
-### Figure compilation (optional)
-
-To compile `geometry.tex`, place [`civita_geometry_style.tex`](https://github.com/civita-network/civita-schema/blob/main/figures/geometries/tikz/civita_geometry_style.tex) in the same directory and run:
-
-```bash
-pdflatex -halt-on-error -no-shell-escape -interaction=nonstopmode geometry.tex
-```
-
-```bash
-pdftocairo -svg geometry.pdf geometry.svg
-```
-
-This requires a LaTeX distribution with TikZ, `standalone`, and Latin Modern fonts, plus Poppler's `pdftocairo` for SVG conversion. Keep shell escape disabled. A successful build shows only that the source compiles. It does not establish scientific correctness.
-
-## Validation and evaluation status
-
-- The skill uses **LLM-assisted inspection** against the authoritative specifications. It contains no dedicated validation utility. Automated checks are reported only when they actually ran.
-- Automated specification retrieval, revision pinning, compatibility management, and offline operation are deferred. The skill reads the current `main` branch of `civita-schema`.
-- Version 0.1.0 has received only a basic manual check by its developers. The CIVITA project owner is conducting scientific evaluation with early researchers. Formal evaluation datasets and automated regression testing are deferred.
-
-Feedback on generated definitions, figures, and difficulties is welcome through [issues](https://github.com/civita-network/civita-skills/issues) in this repository. Do not include unpublished or confidential research material in public issues.
-
-## Versioning
-
-The skill is versioned independently of the CIVITA geometry libraries and the figure design standard, using semantic versioning. The version is recorded in the `metadata.version` field of the `SKILL.md` front matter. Publication on the GitHub `main` branch is not a formal release and does not approve the skill for unrestricted community distribution.
+Use a review copy of the assembled ZIP for scientific evaluation. The pre-release skill version is independent of the version and Git revision of the library, schema, and figure design standard. Provide feedback through [GitHub issues](https://github.com/civita-network/civita-skills/issues) using material authorized for public sharing.
 
 ## Licensing
 
 | Material | License |
 | --- | --- |
-| `SKILL.md`, `README.md`, and `references/*.md` (instructions and documentation) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) |
+| `SKILL.md`, `README.md`, `SOURCE.md`, and original skill references (instructions and documentation) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) |
 | `assets/geometry-template.json` and `assets/geometry-template.tex` (templates) | MIT, text below |
-| Approved CIVITA geometry figures and TikZ sources referenced by the skill | [CC0 1.0](https://github.com/civita-network/civita-schema/blob/main/LICENSING.md), in `civita-schema` |
-| CIVITA specifications referenced by the skill | Their own terms, in [`civita-schema`](https://github.com/civita-network/civita-schema/blob/main/LICENSING.md) |
+| Bundled approved CIVITA TikZ sources and shared style | [CC0 1.0](https://github.com/civita-network/civita-schema/blob/main/LICENSING.md), in `civita-schema` |
+| Bundled CIVITA scientific and technical specifications | Their own terms, in [`civita-schema`](https://github.com/civita-network/civita-schema/blob/main/LICENSING.md) |
+
+Unmodified npm dependency packages retain their own license notices. Ajv, ajv-formats, fast-deep-equal, json-schema-traverse, and require-from-string are MIT. fast-uri is BSD-3-Clause. See the licenses inside the bundled packages.
 
 Attribution for CC BY 4.0: *CIVITA Geometry Authoring Skill, CIVITA contributors, <https://github.com/civita-network/civita-skills>*. When you adapt the instructions, indicate your changes.
 

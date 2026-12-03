@@ -1,8 +1,6 @@
 # Authoring examples from the approved CIVITA geometries
 
-The seven approved generic geometries in [`geometry_library.json`](https://github.com/civita-network/civita-schema/blob/main/geometry_library.json) are the reference examples for candidate authoring. Their TikZ sources are in [`figures/geometries/tikz/`](https://github.com/civita-network/civita-schema/tree/main/figures/geometries/tikz) and their rendered figures are in [`figures/geometries/generated/`](https://github.com/civita-network/civita-schema/tree/main/figures/geometries/generated). Read the current files: this page only says what each example illustrates and does not restate the definitions.
-
-The examples show scientific techniques, which are definitions in the library, and graphical techniques, which are construction choices in one figure. A construction choice in an individual figure is an example, not a universal requirement. Only `geometry_library.schema.json`, `validation_conventions`, and `geometry_figure_design_standard.json` set requirements.
+Read both bundled libraries to check coverage first. The seven approved generic geometries in `references/civita-schema/geometry_library.json` and their sources in `references/civita-schema/figures/geometries/tikz/` show ways to parametrize and draw features. Use the authoritative schema, validation conventions, and figure design standard for requirements.
 
 ## Choosing a model
 
@@ -58,8 +56,15 @@ All approved sources share the following organization, which `assets/geometry-te
 
 1. A header comment with the identifier and version, the governing files, the build commands, and the local frame and dimension meanings.
 2. `standalone` document class, T1 `lmodern` fonts, `tikz`, and `\input{civita_geometry_style.tex}`.
-3. Commented representative construction values in mm, stated to be illustrative, with derived quantities computed by `\pgfmathsetmacro`.
+3. Commented representative construction values in their declared units, stated to be illustrative, with derived quantities computed by `\pgfmathsetmacro`.
 4. Admissibility checks with `\PackageError`.
 5. One local points or profile macro shared by all panels.
 6. A shared orthographic scale and an isometric basis.
 7. Four `CivitaPanel` blocks in the order (a) to (d), each commented with its viewing direction.
+
+## Two procedural review scenarios
+
+Use these prompts to review the workflow. They refer to geometry families and introduce no approved definitions or experimental data.
+
+- **Hollow truncated cone.** Compare the shape with the generic cylinder and check the standardized library. Ask the researcher to confirm the axial section, reference planes, inner and outer dimensions, how wall thickness is defined, and whether ends are open or closed. Inspect limiting sections, vanishing wall thickness, coincident end dimensions, and possible self-intersections. If an angular or slant-length description would require unsupported functions, consider independent end dimensions and axial height as a scientifically equivalent parametrization only where the researcher confirms equivalence. Explain any relations the official validator cannot enforce.
+- **Printed multiple layers.** Compare with the closest generic shape, and ask whether individual layers matter scientifically or only the outer envelope does. Where they matter, discuss what one layer means, the stacking direction and origin, interlayer gaps or overlap, and which cross section is repeated. Consider an integer count with unit `"1"`, a continuous layer dimension, and a numerical derived total that uses both. Describe repetition in prose, such as `stacking_convention`. Review the zero- and one-layer boundaries, fractional counts, and any inclusive upper limit against the confirmed definition.

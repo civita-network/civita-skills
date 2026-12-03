@@ -1,5 +1,5 @@
 % =============================================================================
-% CIVITA Geometry Authoring Skill v0.1.0: TikZ SOURCE TEMPLATE (not a geometry)
+% CIVITA Geometry Authoring Skill v0.2.0: TikZ SOURCE TEMPLATE (not a geometry)
 % Copyright (c) 2026-present CIVITA contributors. MIT License (see the skill
 % README.md).
 %
@@ -33,9 +33,10 @@
 \input{civita_geometry_style.tex}
 \pdfinfoomitdate=1
 
-% --- Representative construction values in mm (never printed) ---------------
-% One macro per numerical independent parameter. The values must satisfy every
-% bound and geometric constraint in geometry.json. Labels stay symbolic.
+% --- Representative construction values (never printed) ---------------
+% One macro per numerical independent parameter in its declared unit. Lengths
+% use mm. Dimensionless counts use unit 1 and must have whole values when
+% declared as integer. Check all bounds and constraints. Keep labels symbolic.
 \newcommand{\GeoParamX}{150} % PLACEHOLDER: extent along x
 \newcommand{\GeoParamY}{50}  % PLACEHOLDER: extent along y
 \newcommand{\GeoParamZ}{60}  % PLACEHOLDER: extent along z

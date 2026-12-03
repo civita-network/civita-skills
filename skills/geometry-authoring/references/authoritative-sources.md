@@ -1,40 +1,54 @@
 # Authoritative sources for geometry authoring
 
-This file lists the CIVITA resources that define generic geometry and what each one is responsible for. The skill points to these resources and adds no rules of its own. Read the current `main` branch of each repository. Revision pinning and compatibility management are not implemented in skill version 0.1.0, so the skill always reads the current files. If you know the commit you consulted, report it.
+Read the bundled `SOURCE.md` first. The scientific references in `references/civita-schema/` are distribution copies from one `civita-schema` revision. The repository owns and maintains the specifications. Keep the bundle coherent and record the revision actually consulted.
 
-## Repositories
-
-| Repository | Responsibility |
+| Bundled file or group | Use |
 | --- | --- |
-| [`civita-network/civita-schema`](https://github.com/civita-network/civita-schema) | The authoritative geometry specifications: schemas, both geometry libraries, the figure design standard, the shared TikZ style, the approved figures, and the validators. |
-| [`civita-network/civita-skills`](https://github.com/civita-network/civita-skills) | This skill. It contains instructions and templates and is not a source of scientific definitions. |
-| [`civita-network/civita`](https://github.com/civita-network/civita) | Project-wide licensing, attribution, and contribution policies. |
+| `geometry_library.json` and `geometry_library.schema.json` | Approved generic types, global and validation conventions, and structural requirements for a candidate. |
+| `standard_geometry_library.json` and `standard_geometry_library.schema.json` | Existing standardized configurations and their definitions. Check the library alongside the generic types for coverage. |
+| `metadata.schema.json` | Shared specification metadata used to compile the library schemas. |
+| `geometry_figure_design_standard.json` | Frame, projections, layout, dimensioning, and style requirements for the figure. |
+| `figures/geometries/tikz/civita_geometry_style.tex` | The official style used by `geometry.tex`. Copy it unmodified beside the candidate source for compilation. |
+| `figures/geometries/tikz/{name}.tex` | Approved source examples. See [Authoring examples](authoring-examples.md). |
+| `README.md` | Geometry conventions and the authoritative candidate validation procedure. |
+| `scripts/geometry_library_validation.mjs`, `package.json`, `package-lock.json` | Official structural, semantic, and instance checks and their pinned dependencies. |
+| `LICENSING.md`, `LICENSE`, `LICENSE-CC0` | Terms for CIVITA scientific, technical, and figure resources. |
 
-Raw file base URL for `civita-schema`: `https://raw.githubusercontent.com/civita-network/civita-schema/main/`
+Use the authoritative schema, conventions, and figure design standard for requirements. Individual source examples illustrate graphical choices such as offsets and arc construction. Resolve discrepancies against the relevant specification and record them. If a file is missing, try authorized retrieval from the same revision of [civita-schema](https://github.com/civita-network/civita-schema). If you locate a newer revision, report it and use one complete coherent reference set. Report missing evidence and any checks you could only complete in part.
 
-## Files in civita-schema
+## Running official candidate validation
 
-| File | Responsibility | How the skill uses it |
-| --- | --- | --- |
-| `geometry_library.schema.json` | Structural JSON Schema (Draft 2020-12) for the Generic Geometry Library. `$defs/geometry` defines one geometry entry. | Defines the required and permitted fields of `geometry.json`. Its descriptions name the relationships that only the semantic validator checks. |
-| `geometry_library.json` | The approved generic geometry types, `global_conventions` (coordinate system, default length unit, naming, identifier pattern, figure path base), and `validation_conventions` (parameters, defaults, bounds, constraints, derived parameters, expression syntax). | Shows existing coverage for the reuse check, existing parameter names and their meanings, and the normative interpretation rules. |
-| `geometry_figure_design_standard.json` | The figure standard: coordinate conventions, the 2 × 2 layout, the four mandatory views with their viewing directions and screen axes, parameter labels, dimensioning, graphical style, TikZ implementation, validation rules, and scope. | Governs `geometry.tex` and the graphical inspection. |
-| `figures/geometries/tikz/civita_geometry_style.tex` | Shared colors, line styles, panel dimensions, and macros (`\CivitaCanvas`, `CivitaPanel`, `\CivitaAxis`, `\CivitaOrigin`, `\CivitaHorizontalDimension`, `\CivitaVerticalDimension`, `\CivitaParameter`). | `geometry.tex` imports it with `\input{civita_geometry_style.tex}`. It must sit next to `geometry.tex` for compilation. |
-| `figures/geometries/tikz/{name}.tex` | The approved TikZ sources, one per generic geometry. | Reference examples of source organization and construction techniques. See [authoring-examples.md](authoring-examples.md). |
-| `figures/geometries/generated/{name}.svg` and `.pdf` | Rendered approved figures. SVG is for web applications and PDF is for LaTeX documentation. | Visual references for the graphical inspection. They also show the path convention behind the candidate `figure.path`. |
-| `README.md` | Interpretation guidance: *Geometry library*, *Derived parameters and geometric constraints*, *Validation*, and *Standardized Geometry Library*. | Explains the expression grammar, the three validation layers, and the difference between generic and standardized geometry. |
-| `standard_geometry_library.json` and `standard_geometry_library.schema.json` | Standardized geometries: external designations mapped to one generic type with fixed nominal parameters. | Checked during the coverage step. Standardized authoring is outside the skill's scope. |
-| `metadata.schema.json` | Metadata of whole specification files. | Not used in a single candidate entry, which carries no specification metadata. |
-| `scripts/geometry_library_validation.mjs` and `scripts/validate_geometry_library.mjs` | Reference implementation of the structural, semantic, and figure-file checks (`npm run validate:geometry`). | Read to interpret a rule exactly, for example the expression tokenizer. Running the validator on a candidate is not part of skill version 0.1.0. |
-| `tests/` and `tests/fixtures/geometry_library_reference.json` | Validator tests and the scientific regression snapshot of the approved definitions. | Context only. The snapshot is never changed by contributors. |
-| `LICENSING.md`, `LICENSE`, `LICENSE-CC0` | Licensing of the schema repository. The seven geometry figures and their TikZ sources are CC0 1.0. | Shows the terms under which approved figures can be reused as models. |
+Work from the extracted `geometry-authoring/references/civita-schema/` directory with Node.js 24 LTS. If the bundled `node_modules` is available, the locked packages can be resolved locally. Otherwise run `npm ci` there using the bundled lockfile. If your execution environment cannot install or resolve the dependencies, record the actual failure and mark official validation incomplete.
 
-## Precedence
+1. Follow **Candidate validation without figure files** in the bundled authoritative `README.md`. Run its exact Node command with the absolute path to `geometry.json`, outside the reference directory. Its `JSON.parse` step verifies syntax. It guards against an existing geometry name and calls `validateGeometryLibraries` with the candidate inserted into the generic library in memory. Save the command, runtime, exit status, and output. See the [published procedure](https://github.com/civita-network/civita-schema/blob/ec6e381f85d6ed24cbb9e47b8ed070616954d7e0/README.md#candidate-validation-without-figure-files).
+2. After structure and semantics pass, call the official `validateGeometryInstance` with representative synthetic combinations. Cover valid and invalid values, including fractional integer values when applicable, bounds, and geometric constraints. Check inclusive constraint equality when it is admissible. Use one or more cases just outside the permitted domain and verify the expected diagnostic. Report any scientific invalidity that the approved model cannot express.
+3. Save the actual inputs and results. Keep these checks separate from JSON/TikZ consistency, compilation, and visual inspection. The full `npm run validate:geometry` is a repository check that needs rendered figures and complete Git history. The distribution carries the candidate-validation module and its dependencies.
 
-1. An explicitly approved specification file in `civita-schema` takes precedence over the README, the reference figures, and this skill.
-2. The JSON definition and its figure must agree. When an approved figure seems to disagree with its JSON definition, follow the JSON and report the discrepancy. Do not copy it into a candidate.
-3. Illustrative choices in an individual approved figure, such as representative values, label placement, arc approximations, or panel offsets, are examples and not requirements.
+### Example of calling the official instance function
 
-## When files are unavailable
+For this example, write a temporary JSON array of objects with a `label`, a `parameters` object containing the candidate's actual parameter names, and an expected `valid` Boolean. Include `errorCode` for each invalid case, such as `type_mismatch` for a fractional integer or `constraint_violation` for a comparison that fails. The case list is a way to record synthetic inputs and expected outcomes.
 
-Tell the researcher which files you could not read. Ask them to upload at least `geometry_library.schema.json`, `geometry_library.json`, `geometry_figure_design_standard.json`, `civita_geometry_style.tex`, and the TikZ source of the most similar approved geometry. If they cannot, continue with the essential rules in `SKILL.md` and report in the summary that the authoritative files were not consulted.
+```bash
+node --input-type=module - /path/to/geometry.json /path/to/instance-cases.json <<'JS'
+import { readFileSync } from "node:fs";
+import { readJson, validateGeometryInstance } from "./scripts/geometry_library_validation.mjs";
+
+const [candidatePath, casesPath] = process.argv.slice(2);
+const candidate = JSON.parse(readFileSync(candidatePath, "utf8"));
+const cases = JSON.parse(readFileSync(casesPath, "utf8"));
+const library = readJson("geometry_library.json");
+if (Object.hasOwn(library.geometries, candidate.name)) {
+  throw new Error(`Candidate name already exists: ${candidate.name}`);
+}
+library.geometries = { ...library.geometries, [candidate.name]: candidate };
+for (const { label, parameters, valid, errorCode } of cases) {
+  const result = validateGeometryInstance(library, candidate.geometry_type_id, candidate.version, parameters);
+  const matches = result.valid === valid
+    && (valid || result.errors.some(({ code }) => code === errorCode));
+  console.log(JSON.stringify({ label, parameters, expected: { valid, errorCode }, result, matches }));
+  if (!matches) process.exitCode = 1;
+}
+JS
+```
+
+The official validator reports the actual result for every combination. A rejected synthetic input that returns the expected diagnostic counts as a successful negative check. Keep the raw output and report what was exercised.

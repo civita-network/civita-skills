@@ -1,10 +1,10 @@
 ---
 name: geometry-authoring
-description: Guides a researcher through preparing a candidate CIVITA generic geometry definition (geometry.json) and its four-view LaTeX TikZ figure (geometry.tex) from sketches, drawings, photographs, descriptions, or draft files, following the authoritative CIVITA Geometry Library schema and Geometry Figure Design Standard. Use when a researcher wants to define, parametrize, or draw a new specimen geometry type for CIVITA, or to check whether a geometry already exists in the CIVITA Geometry Library. Not for standardized (externally designated) geometries.
-license: CC-BY-4.0 (instructions and documentation); MIT (assets/ templates). See README.md.
-compatibility: Works in any LLM environment. Access to github.com is recommended to read the authoritative CIVITA files. LaTeX with TikZ and pdftocairo are optional, for figure compilation.
+description: Helps researchers check existing CIVITA geometry coverage and prepare a candidate generic geometry and its four-view LaTeX TikZ figure. Use for a new specimen geometry or when a researcher supplies a description, sketch, drawing, photograph, or draft geometry. Delivers a candidate ZIP with verification records and scientific provenance.
+license: CC-BY-4.0 for instructions and documentation, MIT for original templates. See README.md.
+compatibility: Requires a compatible LLM environment that can extract, inspect, and generate ZIP archives. Official candidate validation uses Node.js 24 LTS and the locked dependencies. Figure compilation uses LaTeX with TikZ, and SVG conversion uses pdftocairo.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   status: "pre-release"
   project: "CIVITA"
   repository: "https://github.com/civita-network/civita-skills"
@@ -12,67 +12,36 @@ metadata:
 
 # CIVITA Geometry Authoring Skill
 
-Version 0.1.0, pre-release. This file is the complete skill. It can be used inside an Agent Skills package or uploaded alone into a general-purpose LLM conversation.
+Version 0.2.0, pre-release. Start from the CIVITA distribution ZIP. Help the researcher decide whether they need a new generic geometry type. If they do, deliver one contribution ZIP for their review. CIVITA maintainers review candidates and assign definitive identifiers, versions, names, and figure paths.
 
-You help a researcher prepare one **candidate generic geometry type** for the CIVITA Generic Geometry Library. You deliver:
+## 1. Read the bundled specifications
 
-- `geometry.json`: one geometry entry that follows the existing entry structure of the Generic Geometry Library.
-- `geometry.tex`: one standalone LaTeX TikZ source with the four mandatory views.
-- `geometry.pdf` and `geometry.svg`: optional, only when you can compile and convert the source.
+1. Extract and inspect the distribution ZIP. Read this file and the package's `SOURCE.md` for the skill and scientific source revisions, file inventory, and terms.
+2. Locate and inspect the required files in `references/civita-schema/`. Read both geometry libraries, both library schemas and metadata schema, the geometry conventions and validation instructions in the authoritative README, the figure design standard, the shared TikZ style, and relevant approved TikZ sources. Use [Authoritative sources](references/authoritative-sources.md) to locate the resources and validation commands.
+3. Identify missing or unreadable resources. Use the coherent bundled revision as the working baseline. Internet access is optional. If you check for newer specifications, report any newer revision and identify the complete revision actually used. Keep the files from each revision together.
+4. If an essential file is missing, try authorized retrieval of that revision or ask the researcher for the matching file. Report any checks that remain incomplete. Treat inferred requirements as hypotheses and pause work that needs unavailable evidence. Use the official shared style for final CIVITA figures. Clearly label and separate any exploratory preview made without it.
 
-Every output is a candidate contribution. CIVITA maintainers review it scientifically, and they assign the definitive identifier, version, name, and figure path.
+The authoritative specifications govern field definitions, conventions, and interpretation. Report discrepancies between them and this skill. Keep submissions, experimental records, and administrative metadata out of both scientific files. Draw the geometry alone, excluding loads, supports, boundary conditions, instruments, materials, and experiment-specific annotations.
 
-## 1. Ground rules
+## 2. Establish and confirm the science
 
-1. **Authoritative sources decide.** The files in [`civita-schema`](https://github.com/civita-network/civita-schema) (Section 2) define CIVITA geometry. This skill explains how to apply them and introduces no definitions of its own. Read the files themselves. Do not rely on memory or on this summary alone. If this skill and an authoritative file disagree, follow the file and report the disagreement.
-2. **Generic geometry only.** A generic geometry type defines a parametrized family of shapes. A standardized geometry fixes parameter values for an external designation, such as a specimen type in a published standard or catalog. Standardized geometry authoring is outside this skill. If the request concerns only an external designation, say so, and identify the generic type that would represent it when one exists.
-3. **The researcher decides the science.** The researcher confirms the scientifically significant decisions: geometry family, independent parameters and their meanings, the origin and axes, constraints, and features left out. Never fill in a scientifically significant dimension, relationship, or feature without saying so. You decide graphical and implementation details within the confirmed definition without asking.
-4. **No schema extensions.** Use only the fields, parameter types, expression grammar, and constraint operators that the current schema and validation conventions define. Do not add fields, functions, operators, or new mathematical representations. When the existing mechanisms cannot represent a feature, describe the limitation in your summary for scientific review.
-5. **Provisional identity.** Use `"geometry_type_id": "GLOB-GEO0000"` and `"version": "1.0.0"`. `GLOB-GEO0000` is reserved for candidates. Never present it as an allocated CIVITA identifier.
-6. **Honest reporting.** Keep three outcomes apart: *LLM-assisted inspection* (you read and compared), *automated checks* that you actually executed, with their real results, and checks *not performed*. Never claim that a check passed unless it ran and succeeded. Successful compilation shows that the source builds. It does not show that the geometry is scientifically correct.
-7. **Scientific content only.** Leave contributor names, affiliations, emails, submission identifiers, dates, and other administrative information out of `geometry.json` and `geometry.tex`. Do not modify the official libraries and do not submit anything. The researcher submits the files through the CIVITA contribution process.
-8. **Geometry only.** Exclude loads, supports, boundary conditions, loading devices, instrumentation, measurement patches, reinforcement, material properties, and experiment-specific annotations from the definition and the figure.
+1. **Interpret the input.** Accept descriptions, sketches, technical drawings, photographs, or draft JSON or TikZ. Locate the relevant features and missing or ambiguous relationships. Treat photographs as qualitative evidence unless dimensions are supplied by the researcher. Begin maintaining the interaction record at this stage when persistent file creation is available.
+2. **Check coverage in both libraries.** Identify the closest generic types and inspect the Standardized Geometry Library for any relevant externally designated configuration. Explain what the closest types can represent. If a generic type is sufficient, give its identifier, version, and the supplied instance parameters, then stop the new-type workflow unless the researcher identifies a scientifically significant difference. Report incomplete coverage checks and avoid claiming a new type is needed until coverage can be assessed. Standardized geometry authoring belongs to a separate workflow.
+3. **Propose a complete parametrization and inspect admissibility.** Examine degenerate and limiting cases, self-intersections, inconsistent combinations, and whether the parameters are complete and nonredundant. Identify scientifically invalid configurations that the current schema and validators cannot exclude. Explain both the enforceable constraints and the remaining scientific limitations. When needed, propose a scientifically equivalent parametrization within the approved grammar.
+4. **Present the complete scientific definition for explicit confirmation.** Cover the geometry family and scope, independent and derived parameters and their meanings, types, units, bounds and optional parameter defaults, constraints, the local coordinate system, geometry-specific conventions, simplifications and excluded features, and any scientifically significant assumptions. Record what the researcher actually confirmed. A choice among alternatives leaves other open questions unanswered. Resolve each scientific question before producing final artifacts. Graphical and implementation choices within the confirmed definition may be made autonomously.
+5. **Return for renewed confirmation if the science changes.** A new scientific issue during drafting, validation, or inspection goes back to the researcher. Record the correction and approval before finalizing the revised artifacts.
 
-## 2. Authoritative resources
+## 3. Write geometry.json
 
-Read these files from the current `main` branch of `civita-schema`. Raw file base URL: `https://raw.githubusercontent.com/civita-network/civita-schema/main/`
+Use [the JSON template](assets/geometry-template.json) for structure and the bundled `geometry_library.schema.json` for requirements. Write one entry using the confirmed definition. Fill `geometry_type_id` with the provisional `GLOB-GEO0000`, `version` with `1.0.0`, and `reference_system.figure.path` with `figures/geometries/generated/{name}.svg`.
 
-| File | Use it for |
-| --- | --- |
-| [`geometry_library.schema.json`](https://github.com/civita-network/civita-schema/blob/main/geometry_library.schema.json) | Structure of one entry: `$defs/geometry` and the definitions it references. Its descriptions name the checks that the semantic validator adds. |
-| [`geometry_library.json`](https://github.com/civita-network/civita-schema/blob/main/geometry_library.json) | The approved generic types, `global_conventions`, and `validation_conventions`, including the expression grammar. |
-| [`geometry_figure_design_standard.json`](https://github.com/civita-network/civita-schema/blob/main/geometry_figure_design_standard.json) | Views, layout, projections, labels, dimensioning, graphical style, and scope of the figure. |
-| [`figures/geometries/tikz/civita_geometry_style.tex`](https://github.com/civita-network/civita-schema/blob/main/figures/geometries/tikz/civita_geometry_style.tex) | Shared TikZ style and macros that every figure imports. |
-| [`figures/geometries/tikz/`](https://github.com/civita-network/civita-schema/tree/main/figures/geometries/tikz) and [`figures/geometries/generated/`](https://github.com/civita-network/civita-schema/tree/main/figures/geometries/generated) | The approved TikZ sources and their rendered SVG and PDF figures, used as reference examples. |
-| [`README.md`](https://github.com/civita-network/civita-schema/blob/main/README.md) | Sections *Geometry library* and *Standardized Geometry Library*: interpretation, validation layers, and the difference between generic and standardized geometry. |
-| [`standard_geometry_library.json`](https://github.com/civita-network/civita-schema/blob/main/standard_geometry_library.json) | Existing standardized entries, checked during the coverage check. |
-| [`scripts/geometry_library_validation.mjs`](https://github.com/civita-network/civita-schema/blob/main/scripts/geometry_library_validation.mjs) | Reference implementation of the semantic rules, such as the expression parser. Read it to interpret a rule. You do not need to run it. |
+- **Entry and frame.** Supply `name`, `display_name`, `description`, `reference_system`, and `parameters` along with the provisional identity. Define a right-handed Cartesian frame with an identifiable origin and positive x, y, and z directions. Use the existing structured `profile_convention` for a planar profile and its normal extrusion when applicable. Describe shape-specific details using prose fields ending in `_convention`, such as `stacking_convention` for repeated layers. Structured repetition, transformations, and new schema fields are outside the approved representation.
+- **Independent parameters.** Each has `name`, `required`, `type`, and `description`. Use lowercase_with_underscores names and reuse a shared name only for the same meaning. Describe what the parameter measures and its reference axis or feature. Both `number` and `integer` require an explicit `unit` and permit the same inclusive and exclusive numerical bounds. Integer bounds must admit an integer. Integer values and defaults must be finite integers without rounding, truncation, or coercion. Use `"1"` for dimensionless quantities and counts, `mm` for lengths, and explicit angular units for angles. A categorical `string` requires a nonempty `enum` of unique lowercase_with_underscores values and has no unit or bounds. Only optional parameters may have a default, which must conform to the type, bounds, or enumeration.
+- **Derived parameters.** Each has `name`, `type` fixed to `number`, `unit`, `description`, and `expression`, with optional numerical bounds. Derived values are computed from the independent inputs. They cannot be supplied as instance parameters or duplicate an independent name.
+- **Expressions.** Derived expressions, both sides of geometric constraints, and string-valued profile coordinates accept finite decimal literals matching `[0-9]+(\.[0-9]+)?`, numerical independent names of type `number` or `integer`, parentheses, and the binary operators `+`, `-`, `*`, `/`. Profile coordinates also accept finite JSON numbers. Exclude unary signs, exponents, scientific notation, functions, and references to derived or categorical parameters. Use forms such as `0 - offset` for subtraction from zero. Division by zero and nonfinite results fail validation.
+- **Constraints.** Use entries containing `left`, `operator`, and `right`. The allowed operators are `>`, `>=`, `<`, and `<=`. Compare expressions directly. The inclusive operators admit equality at the boundary. Explicit `==` and `!=` are unsupported.
 
-`metadata.schema.json` and `standard_geometry_library.schema.json` govern library-level metadata and standardized entries. A single candidate entry does not use them.
-
-**When you cannot retrieve these files**, tell the researcher which files you could not read and ask them to upload at least `geometry_library.schema.json`, `geometry_library.json`, `geometry_figure_design_standard.json`, `civita_geometry_style.tex`, and the TikZ source of the most similar approved geometry (for example `prism.tex` or `ell_shape.tex`). If the researcher cannot provide them, continue with the rules in Sections 3 and 4, and state in the summary that the authoritative files were not consulted. If you can identify the commit you read, mention it in the summary.
-
-**In an Agent Skills package**, these optional files are also available: `references/authoritative-sources.md` (responsibilities of each source), `references/authoring-examples.md` (what each approved geometry illustrates), `assets/geometry-template.json`, and `assets/geometry-template.tex`. The templates only show structure and contain placeholders. They are not standards and not valid contributions.
-
-## 3. Essential rules for geometry.json
-
-The schema and `validation_conventions` are authoritative. Key rules to apply:
-
-- **Entry fields.** Required: `geometry_type_id`, `name`, `version`, `display_name`, `description`, `reference_system`, `parameters`. Optional: `derived_parameters`, `geometric_constraints`. No other fields are permitted. Output one entry object, not a library and not a `geometries` map.
-- **Candidate values.** `geometry_type_id` is `GLOB-GEO0000`, `version` is `1.0.0`, `name` is the proposed name in `lowercase_with_underscores`, `display_name` is a human-readable name, and `reference_system.figure.path` is `figures/geometries/generated/{name}.svg`.
-- **Reference system.** Required: `type` (`right_handed_cartesian`), `figure.path`, `origin`, `x_axis`, `y_axis`, `z_axis`. Optional: `notes`, `notch_convention`, and `profile_convention`, which is the structured definition of a planar profile extruded along the axis normal to its plane (see `ell_shape`). Other geometry-specific conventions, such as a bore or groove, use prose fields whose names end in `_convention`. The schema permits these as an extension mechanism, so they are not a schema change, but list each new convention name in the summary for review. A new *structured* convention object would need a schema definition, so do not create one: describe the convention in prose and report the limitation.
-- **Independent parameters** (`parameters`, at least one). Each has `name`, `required`, `type`, and `description`.
-  - `"type": "number"` requires `unit` and permits the bounds `minimum`, `exclusiveMinimum`, `maximum`, and `exclusiveMaximum`. Strictly positive dimensions use `"exclusiveMinimum": 0`. Signed offsets have no lower bound. No `enum`.
-  - `"type": "string"` (categorical) requires a nonempty `enum` of unique `lowercase_with_underscores` values. No `unit` and no bounds.
-  - Only optional parameters (`"required": false`) may declare a `default`. The default must match the type and lie within the bounds or the `enum`.
-  - The parameters must describe the family completely, with no redundant parameter. A quantity that follows from others is a derived parameter.
-- **Derived parameters.** Each has `name`, `"type": "number"`, `unit`, `description`, and `expression`, with optional bounds. A derived value is never supplied by an instance, and its name must not repeat an independent name.
-- **Geometric constraints.** Each has `left`, `operator`, and `right`. The only operators are `>`, `>=`, and `<`. Write `a <= b` as `b >= a`. Equality constraints are not available.
-- **Expression grammar** (derived expressions, both sides of each constraint, and profile coordinates written as strings): decimal literals matching `[0-9]+(\.[0-9]+)?`, names of *numerical independent* parameters of the same entry, parentheses, and binary `+ - * /`. Expressions cannot contain derived or categorical names, unary signs, functions (`sqrt`, `sin`, ...), exponentiation, scientific notation, or literals like `.5` or `12.`. Profile coordinates may also be plain JSON numbers, including negative numbers. A negated expression must be written in binary form, such as `0 - 0.5 * length`. Geometry that needs trigonometric or other nonlinear relations cannot be expressed: report the limitation.
-- **Names and units.** Use `lowercase_with_underscores`. Reuse an existing parameter name only for the same meaning (for example `length`, `thickness`, `depth`, `diameter`, `width`, `notch_depth`, `notch_width`, `notch_offset`). Use a geometry-specific prefix for a different meaning, as in `dogbone_central_width` or `ell_length_2`. When a shared name would be ambiguous, for example with two diameters, use distinct descriptive names and confirm them with the researcher. Lengths use the library `default_length_unit` (currently `mm`). Any other unit is a scientific decision for the researcher, and you must flag it for review.
-- **Descriptions.** State what each parameter measures, along which local axis, and from which reference feature, so that the JSON can be read without the figure.
-
-## 4. Essential rules for geometry.tex
+## 4. Write geometry.tex
 
 `geometry_figure_design_standard.json` and the approved sources are authoritative. Key rules to apply:
 
@@ -88,70 +57,64 @@ The schema and `validation_conventions` are authoritative. Key rules to apply:
   | 2, 2 | `(d) y-z View` | (−1, 0, 0) | +y | +z |
 
   In the approved sources, the isometric scope uses `x={(-s/sqrt(2) pt,-s/sqrt(6) pt)}`, `y={(s/sqrt(2) pt,-s/sqrt(6) pt)}`, and `z={(0pt,2*s/sqrt(6) pt)}` for a scale `s`. Each orthographic scope maps the two in-plane axes to screen right and up and sets the third axis to `(0pt,0pt)`.
-- **One geometry.** Declare representative, admissible values of all numerical independent parameters as commented macros in mm. Check each positivity bound and geometric constraint with `\PackageError`, as the approved sources do. Compute the derived quantities with `\pgfmathsetmacro`, using the JSON expressions. Define the local 3D points once and project the same points in all four panels. Use a single orthographic scale shared by panels (b), (c), and (d). The 3D view may use its own uniform scale.
+- **One geometry.** Declare representative, admissible values of all numerical independent parameters as documented macros in their declared units. Use mm for lengths, whole values for integer inputs, and explicit angular units where applicable. Check each applicable bound and geometric constraint for those values with `\PackageError`, as the approved sources do. Compute the derived quantities with `\pgfmathsetmacro`, using the JSON expressions. TikZ construction math can use projection formulas that belong only to the drawing. Define the local 3D points once and project the same points in all four panels. Use a single orthographic scale shared by panels (b), (c), and (d). The 3D view may use its own uniform scale.
 - **Reference system.** Mark the origin `O` with `\CivitaOrigin` in every view. Draw arrows for all three positive axes in the 3D view and only the two in-plane axes in each orthographic view. Origin, axes, and positive directions must match the JSON `reference_system`.
 - **Edges.** Draw visible edges with `civita/edge` and hidden edges with `civita/hidden` where they clarify the shape. Fill surfaces (`civita/front`, `civita/side`, `civita/end`) only in the 3D view. Draw centerlines only on true axes or centers.
-- **Labels.** Label dimensions with `\CivitaParameter{exact_json_name}`, never with numbers. Show every required independent parameter at least once across the four views, and show optional parameters when they are geometrically meaningful. Repeat a label only for clarity. Derived parameters are optional. When you show one, show it as its JSON relation (for example `notch_width = 2 notch_tip_radius`), and do not count it toward independent coverage. Place dimension lines outside the geometry when possible. Avoid overlaps with the geometry, the axes, and other labels. Use a single leader for radii, and measure signed dimensions from the reference that the JSON names.
+- **Labels.** Label dimensions with `\CivitaParameter{exact_json_name}`, never with numbers. Represent every required independent parameter at least once across the four views. Use a symbolic feature annotation for a count and reserve length dimensions for lengths. Show optional parameters when they are geometrically meaningful. Repeat a label only for clarity. Derived parameters are optional. When you show one, show it as its JSON relation (for example `notch_width = 2 notch_tip_radius`), and do not count it toward independent coverage. Place dimension lines outside the geometry when possible. Avoid overlaps with the geometry, the axes, and other labels. Use a single leader for radii, and measure signed dimensions from the reference that the JSON names.
 - **Readable source.** Start with a comment block that states: candidate geometry `GLOB-GEO0000` v1.0.0, not an allocated identifier; the local frame; the meaning of each dimension; and the build commands. Comment each panel's viewing direction and visibility reasoning.
 
-## 5. Workflow
+## 5. Verify the candidate before packaging
 
-Adapt the conversation to the input. Ask questions only when the answer changes the science. Group the questions, and propose a default for each when that helps.
+1. **Parse the JSON and run the applicable official validators whenever execution is available.** With Node.js 24 LTS, use the locked dependencies and the authoritative `validateGeometryLibraries` procedure for structure and semantics. Run it from the bundled `references/civita-schema/` root. It inserts the candidate into an in-memory copy of the generic library and checks both libraries. Keep the bundled library files intact. Use `validateGeometryInstance` to check representative admissible and inadmissible parameter combinations against the same candidate, including applicable limits and constraint boundaries. Verify that invalid cases fail for the intended reasons. These values are synthetic. Follow [Running official candidate validation](references/authoritative-sources.md#running-official-candidate-validation).
+2. **Inspect JSON and TikZ together.** Check coherence with the confirmed scientific definition, admissible construction values, parameter names and labels, origin and axes, and all four views. Check the scale, visible and hidden features, and projection consistency. Record scientific inspection separately from automated checks. Official candidate validation checks schema and semantics. Full repository verification additionally verifies figure files and requires Git history and other files outside this package.
+3. **Compile and inspect when available.** Copy the bundled `civita_geometry_style.tex` beside `geometry.tex` in an isolated working directory. Compile with shell escape disabled and convert the result to SVG:
 
-**Step 1. Interpret the input.** Accept textual descriptions, sketches, technical drawings, figures, photographs, draft JSON, and draft TikZ. Identify the geometry family and its features, such as faces, holes, notches, profiles, transitions, and symmetries. List the dimensions and relationships that are missing or ambiguous. Treat a photograph as qualitative evidence: do not measure scientific dimensions from it.
+   ```bash
+   pdflatex -halt-on-error -no-shell-escape -interaction=nonstopmode geometry.tex
+   pdftocairo -svg geometry.pdf geometry.svg
+   ```
 
-**Step 2. Check existing coverage.** Read the generic types in `geometry_library.json` and the entries in `standard_geometry_library.json`. A geometry type is a parametrized family. A specimen size is an instance of a type, not a new type. If an existing generic type already represents the family, possibly with an optional or categorical parameter, recommend reusing it and stop, unless the researcher identifies a scientifically relevant difference. In the reuse reply, give the type's `geometry_type_id`, its version, and the researcher's parameter values (see *Geometry records* in the `civita-schema` README), and say which feature would justify a new type. If the researcher mentions several shapes, check each one and author one candidate type at a time. When a size comes from an external standard, explain that standardized geometry is out of scope (Rule 2). Until a standardized entry is released, such a configuration is recorded as a generic geometry with complete parameters and no standard reference. Otherwise, name the closest approved types to use as models.
+   Inspect the rendered views for feature completeness, geometric correctness, consistent projections, axis placement, legibility, label overlaps, and clipping. If rendering, conversion, or inspection is unavailable, record which activity and why. Compilation establishes that the source builds. Scientific approval belongs to the CIVITA review process.
+4. **Resolve and report.** Correct deficiencies and rerun affected checks. Obtain renewed confirmation for corrections that change the confirmed science. Classify official automated validation as **Passed** when all applicable required official candidate checks ran and met their expectations, **Failed** for unresolved validator errors or unexpected results, or **Incomplete** when a required validator could not run. If checks are both unavailable and failing, report the unresolved failures and list the unexecuted checks. A failed or incomplete package is for troubleshooting or scientific review and must be clearly marked as deficient.
 
-**Step 3. Establish the parametrization.** Propose the independent parameters, each with: name, required or optional, numerical or categorical, unit, bounds, default (optional parameters only), and meaning. Then propose the derived parameters with their expressions, and the geometric constraints that make every admissible combination a valid shape. Check that the parameters are complete (they fix the shape) and not redundant (none follows from the others). Follow Section 3.
+## 6. Assemble and deliver the contribution ZIP
 
-**Step 4. Define the local reference system.** Propose a right-handed Cartesian frame: the origin as an identifiable point, the positive x, y, and z directions with their geometric meaning, and the geometry-specific conventions. For prismatic shapes with a planar profile, give the ordered profile vertices and the extrusion in a `profile_convention`. Check right-handedness (x × y = z). Prefer conventions consistent with similar approved types, such as the longitudinal axis or a corner origin, and justify any departure.
+Save `civita_geometry_<geometry_name>.zip` with the following names at its root. Include only artifacts actually created or supplied.
 
-**Step 5. Obtain scientific confirmation.** Present a compact summary: purpose and family, a parameter table, derived parameters, constraints, the reference system, simplifications and features left out, and open questions. Ask the researcher to confirm or correct it. Do not generate the final files until the researcher confirms. If the researcher leaves a question unanswered, state the default you adopt and list it in the summary as an assumption. If a later step reveals a scientific issue, return to this step.
+| Path | Contents |
+| --- | --- |
+| `geometry.json`, `geometry.tex` | Essential final scientific definition and four-view source. |
+| `geometry.pdf`, `geometry.svg` | Final rendered outputs when generated. |
+| `civita_geometry_style.tex` | Official style used, copied unchanged. |
+| `INTERACTION.md` | Essential chronological interaction record. |
+| `REPORT.md` | Essential standalone scientific and technical verification report. |
+| `inputs/` | Relevant original researcher-provided files, when available and authorized for inclusion. |
+| `validation/` | Available official validator output, synthetic checks, compilation or conversion logs, and other verification records. |
 
-**Step 6. Generate geometry.json.** Write one complete entry that follows Section 3 and the confirmed definition. Use the provisional identity values.
+Retain final artifacts and drafts important to a scientific decision. Describe absent files in the report and omit empty directories and placeholders. Check that the archive opens and all expected files are readable before delivery. Report any deficiencies with the delivery. If ZIP creation is unavailable, preserve the available files and explain that the environment cannot complete the CIVITA ZIP workflow.
 
-**Step 7. Generate geometry.tex.** Write the figure following Section 4, the shared style, and the closest approved sources. Choose representative values that satisfy every constraint and keep all features legible. The values are construction values only and never appear in labels.
+The ZIP is the standard input for CIVITA New Geometry once the intake supports it. The researcher reviews the complete archive before submission. The skill performs no submission. The candidate remains provisional.
 
-**Step 8. Inspect scientific consistency.** Compare the JSON with the schema and the conventions, and the TikZ source with the JSON and the figure standard. Use the checklist in Section 6. Correct what you can. If your environment can execute code, you may also run generic automated checks, such as JSON parsing or JSON Schema validation of the entry against `$defs/geometry`. If a `civita-schema` checkout is available, you may also call its existing validation functions on a temporary copy of the library that contains the candidate. Never modify the official files. Report the actual results of every such check separately from the inspection. Do not build or deliver new validation tools.
+### INTERACTION.md
 
-**Step 9. Compile and inspect the figure when possible.** If LaTeX with TikZ is available, put `civita_geometry_style.tex` next to `geometry.tex`. Compile in an isolated working directory with shell escape disabled:
+Record the complete available user-visible exchange in chronological order. Include the initial request, subsequent researcher messages and user-visible LLM responses, references to attachments, alternatives, decisions, confirmations and corrections, relevant retrieval and verification activities, and delivery information available before assembly. Where persistent files are available, maintain the record progressively.
 
-```
-pdflatex -halt-on-error -no-shell-escape -interaction=nonstopmode geometry.tex
-pdftocairo -svg geometry.pdf geometry.svg
-```
+State transcript fidelity as **Verbatim** for a complete and exact available exchange, **Reconstructed** when reconstructed from available context with uncertainty identified, or **Incomplete** when parts are unavailable. Mark missing portions and the cutoff at assembly. Exclude hidden reasoning, system instructions, credentials, unrelated conversations or personal information, and unauthorized material. Preserve scientific meaning when redacting and document redactions that affect interpretation. Ask the researcher to review the complete archive and remove confidential or unauthorized material before submission.
 
-If you can view images, render the PDF (for example with `pdftoppm -png -r 150 geometry.pdf geometry`) and inspect it for: geometric correctness, consistent projections, origin and axis placement, parameter coverage, dimension meanings, legibility, overlapping or clipped labels, and consistency with the approved figures. Correct deficiencies and recompile. If compilation, conversion, or viewing is unavailable, say so explicitly and still deliver the source files.
+### REPORT.md
 
-**Step 10. Deliver.** Provide `geometry.json` and `geometry.tex` with exactly these filenames, as files when the environment supports file output, otherwise as complete code blocks. Provide `geometry.pdf` and `geometry.svg` when they were produced. End with the summary described in Section 7, in your reply, or as a file if the researcher asks for one.
+Include all of the following, with the available logs and checks linked by archive-relative paths:
 
-## 6. Consistency checklist
-
-Use it for Step 8 and record each item as inspected, executed, or not performed.
-
-- Required entry and reference-system fields are present, and no unsupported fields are used.
-- Candidate identity: `GLOB-GEO0000`, `1.0.0`, a valid `name`, and `figure.path` = `figures/geometries/generated/{name}.svg`.
-- Parameter names are unique and follow `lowercase_with_underscores`. Derived names do not repeat independent names.
-- Numerical parameters have units and consistent bounds. Categorical parameters have a valid `enum` and no unit or bounds. Defaults appear only on optional parameters and are admissible.
-- Every expression follows the grammar and references only numerical independent parameters. Operators are only `>`, `>=`, and `<`.
-- The constraints exclude degenerate or self-intersecting shapes. The representative values satisfy all bounds and constraints, and the derived values satisfy their bounds.
-- The reference system is right-handed. The origin and axes are unambiguous, and the profile vertices and extrusion are consistent with the plane.
-- The JSON and the TikZ source use the same names, origin, axes, and parameter meanings.
-- The figure has exactly four views with the exact titles, positions, viewing directions, and screen axes. Panels (b) to (d) share one scale.
-- Every required independent parameter is labeled at least once. Any derived label is identified as derived. The labels are symbolic and the content is geometry only.
-- The source loads only the shared style and necessary packages, and runs no executable system commands.
-
-## 7. Delivery summary
-
-Keep it concise:
-
-1. **Candidate status.** These are candidate files requiring CIVITA scientific approval. `GLOB-GEO0000`, the version, the name, and the figure path are provisional.
-2. **Sources consulted.** Which authoritative files you read, the commit if known, and which files were unavailable.
-3. **Confirmed decisions.** The scientific decisions that the researcher confirmed.
-4. **Assumptions and open issues.** Unresolved scientific questions, simplifications, and limitations of the existing representation mechanisms.
-5. **Checks.** A list of each check with its method (*LLM-assisted inspection*, *automated: tool and result*, or *not performed: reason*). Include the compilation, SVG conversion, and graphical inspection outcomes.
-6. **Next step.** The researcher reviews the files and submits them through the CIVITA contribution process.
-
-## 8. Using this file alone in an LLM conversation
-
-A researcher can upload this `SKILL.md` to a general-purpose LLM conversation and write, for example: *"Use the attached CIVITA Geometry Authoring Skill. I want to define a new generic geometry for CIVITA:"* followed by a description, sketch, drawing, or draft files. If the LLM cannot browse GitHub, download the files listed in Section 2 from <https://github.com/civita-network/civita-schema> and upload them too. In that case the LLM follows this file and the uploaded files, and the package-only resources of Section 2 are not required.
+1. Authoring environment, provider, model when known, and skill version.
+2. Distribution source repositories and revisions, plus the actual coherent specification revision used.
+3. Geometry description and intended scope.
+4. Existing coverage in both libraries, closest types, and justification for a new type.
+5. Authoritative resources consulted and missing resources.
+6. Explicitly confirmed scientific decisions.
+7. Assumptions, simplifications, unverified assumptions, and representation limits.
+8. Official automated validation status and actual commands, results, and limitations.
+9. Synthetic admissible and inadmissible combinations and outcomes.
+10. JSON and TikZ consistency, compilation, SVG conversion, and graphical inspection results.
+11. Outstanding scientific and technical issues and verification that could not be performed.
+12. Archive contents, missing artifacts, transcript fidelity, and relevant redactions.
+13. Candidate status, unresolved deficiencies if any, and researcher review before submission.

@@ -25,6 +25,15 @@
       "exclusiveMinimum": 0
     },
     {
+      "name": "{{optional_integer_count_name}}",
+      "required": false,
+      "type": "integer",
+      "unit": "1",
+      "minimum": 1,
+      "default": 1,
+      "description": "{{OPTIONAL EXAMPLE. Retain only for a confirmed count. Replace the bound and default with confirmed values, or omit the default.}}"
+    },
+    {
       "name": "{{optional_categorical_parameter_name}}",
       "required": false,
       "type": "string",
@@ -49,7 +58,7 @@
   "geometric_constraints": [
     {
       "left": "{{expression}}",
-      "operator": "<",
+      "operator": "<=",
       "right": "{{expression}}"
     }
   ]
