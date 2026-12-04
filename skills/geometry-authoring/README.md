@@ -11,7 +11,7 @@ The skill checks whether both CIVITA geometry libraries already cover the reques
 
 ## Use the ZIP
 
-Download the approved v0.3.0 preview when it is published and use it in an environment capable of extracting, inspecting, and generating ZIP archives. Attach the complete archive to a capable assistant or install the extracted `geometry-authoring/` folder as your [Agent Skills client](https://agentskills.io/clients) directs. Keep the directory name and all resources.
+Download the [v0.3.0 preview ZIP](https://raw.githubusercontent.com/civita-network/civita-skills/2089b24d5a978a67af407ed29a5ac6ee650e1a51/skills/geometry-authoring/distribution/civita-geometry-authoring-v0.3.0.zip) and use it in an environment capable of extracting, inspecting, and generating ZIP archives. Attach the complete archive to a capable assistant or install the extracted `geometry-authoring/` folder as your [Agent Skills client](https://agentskills.io/clients) directs. Keep the directory name and all resources.
 
 Start with `SOURCE.md` for the exact revisions, inventory, and licensing. [SKILL.md](SKILL.md) is the maintained source on GitHub. Contributor distribution uses the assembled archive containing the reference material and validator. Read [Authoritative sources](references/authoritative-sources.md) for the exact validation commands.
 
@@ -27,6 +27,7 @@ The private working ZIP retains the candidate JSON and TikZ source, interaction 
 
 | Version | Published | Status | ZIP | Size | SHA-256 | Skill source commit | Scientific specification commit |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.3.0 | December 4, 2026 | Public preview, pre-release | [Download ZIP](https://raw.githubusercontent.com/civita-network/civita-skills/2089b24d5a978a67af407ed29a5ac6ee650e1a51/skills/geometry-authoring/distribution/civita-geometry-authoring-v0.3.0.zip) | 651,352 bytes | `5cdb7228a764dcc3a871c3d521f3408bf11221120ce38ff68135ea33c62c03d0` | [`79c9701`](https://github.com/civita-network/civita-skills/commit/79c9701e982c72554e8c95a9453f4cda39ee8f22) | [`e0e21e2`](https://github.com/civita-network/civita-schema/commit/e0e21e29d8258a8ff0195d29919364a439b12f21) |
 | 0.2.0 | December 2, 2026 | Public preview, pre-release | [Download ZIP](https://raw.githubusercontent.com/civita-network/civita-skills/a4847fb19e50a19cc17ef7d638d2cfe72e0af358/skills/geometry-authoring/distribution/civita-geometry-authoring-v0.2.0.zip) | 645,799 bytes | `c2a720948a2eef6461a9b78d4b8f8142334a140440405a28ff66b5be8d1260bf` | [`2cfbe8e`](https://github.com/civita-network/civita-skills/commit/2cfbe8ea5c2c58ea3756691895555cbfb6518d55) | [`ec6e381`](https://github.com/civita-network/civita-schema/commit/ec6e381f85d6ed24cbb9e47b8ed070616954d7e0) |
 
 This public preview is available for broader scientific evaluation. Each row identifies the shipped ZIP by an immutable archive commit and records the separate source commits from its `SOURCE.md`.
