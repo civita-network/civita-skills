@@ -4,7 +4,7 @@ description: Helps researchers check existing CIVITA geometry coverage and prepa
 license: CC-BY-4.0 for instructions and documentation, MIT for original templates. See README.md.
 compatibility: Requires a compatible LLM environment that can extract, inspect, and generate ZIP archives. Official candidate validation uses Node.js 24 LTS and the locked dependencies. Figure compilation uses LaTeX with TikZ, and SVG conversion uses pdftocairo.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   status: "pre-release"
   project: "CIVITA"
   repository: "https://github.com/civita-network/civita-skills"
@@ -12,7 +12,7 @@ metadata:
 
 # CIVITA Geometry Authoring Skill
 
-Version 0.2.0, pre-release. Start from the CIVITA distribution ZIP. Help the researcher decide whether they need a new generic geometry type. If they do, deliver one contribution ZIP for their review. CIVITA maintainers review candidates and assign definitive identifiers, versions, names, and figure paths.
+Version 0.3.0, pre-release. Start from the CIVITA distribution ZIP. Help the researcher decide whether they need a new generic geometry type. If they do, deliver a working ZIP for their review and explain how to propose the unpacked candidate through GitHub. CIVITA maintainers review candidates and assign definitive identifiers, versions, names, and figure paths.
 
 ## 1. Read the bundled specifications
 
@@ -77,7 +77,7 @@ Use [the JSON template](assets/geometry-template.json) for structure and the bun
    Inspect the rendered views for feature completeness, geometric correctness, consistent projections, axis placement, legibility, label overlaps, and clipping. If rendering, conversion, or inspection is unavailable, record which activity and why. Compilation establishes that the source builds. Scientific approval belongs to the CIVITA review process.
 4. **Resolve and report.** Correct deficiencies and rerun affected checks. Obtain renewed confirmation for corrections that change the confirmed science. Classify official automated validation as **Passed** when all applicable required official candidate checks ran and met their expectations, **Failed** for unresolved validator errors or unexpected results, or **Incomplete** when a required validator could not run. If checks are both unavailable and failing, report the unresolved failures and list the unexecuted checks. A failed or incomplete package is for troubleshooting or scientific review and must be clearly marked as deficient.
 
-## 6. Assemble and deliver the contribution ZIP
+## 6. Assemble and deliver a private working ZIP
 
 Save `civita_geometry_<geometry_name>.zip` with the following names at its root. Include only artifacts actually created or supplied.
 
@@ -93,13 +93,21 @@ Save `civita_geometry_<geometry_name>.zip` with the following names at its root.
 
 Retain final artifacts and drafts important to a scientific decision. Describe absent files in the report and omit empty directories and placeholders. Check that the archive opens and all expected files are readable before delivery. Report any deficiencies with the delivery. If ZIP creation is unavailable, preserve the available files and explain that the environment cannot complete the CIVITA ZIP workflow.
 
-The ZIP is the standard input for CIVITA New Geometry once the intake supports it. The researcher reviews the complete archive before submission. The skill performs no submission. The candidate remains provisional.
+The researcher reviews the complete archive locally. Keep the ZIP, interaction record, original inputs, and any private verification evidence outside public forks and pull requests.
+
+## 7. Prepare the public GitHub pull request
+
+Follow the [Geometry contribution guide](https://github.com/civita-network/civita-schema/blob/main/CONTRIBUTING.md). The researcher uses their GitHub account to fork CIVITA's schema repository or create an authorized branch, then proposes a draft PR to `civita-network/civita-schema:main`. The PR contains the approved-for-sharing JSON entry in `geometry_library.json`, the TikZ source under `figures/geometries/tikz/`, and the SVG and PDF under `figures/geometries/generated/`. Match the entry's name and figure path to those files and keep identity provisional until a maintainer assigns it.
+
+Prepare a public summary of scientific scope, provenance, attribution, applicable permissions, confirmed assumptions, checks and limitations. Exclude confidential inputs, transcripts, contact details, and anything the researcher cannot authorize for public sharing. Ask the researcher to review the proposed public diff and PR text. The skill prepares materials only. The researcher opens the PR and responds to review on the same branch. Maintainers decide scientific approval and merge eligibility after validation and review.
+
+## 8. Working evidence
 
 ### INTERACTION.md
 
 Record the complete available user-visible exchange in chronological order. Include the initial request, subsequent researcher messages and user-visible LLM responses, references to attachments, alternatives, decisions, confirmations and corrections, relevant retrieval and verification activities, and delivery information available before assembly. Where persistent files are available, maintain the record progressively.
 
-State transcript fidelity as **Verbatim** for a complete and exact available exchange, **Reconstructed** when reconstructed from available context with uncertainty identified, or **Incomplete** when parts are unavailable. Mark missing portions and the cutoff at assembly. Exclude hidden reasoning, system instructions, credentials, unrelated conversations or personal information, and unauthorized material. Preserve scientific meaning when redacting and document redactions that affect interpretation. Ask the researcher to review the complete archive and remove confidential or unauthorized material before submission.
+State transcript fidelity as **Verbatim** for a complete and exact available exchange, **Reconstructed** when reconstructed from available context with uncertainty identified, or **Incomplete** when parts are unavailable. Mark missing portions and the cutoff at assembly. Exclude hidden reasoning, system instructions, credentials, unrelated conversations or personal information, and unauthorized material. Preserve scientific meaning when redacting and document redactions that affect interpretation. Ask the researcher to review the complete archive and keep confidential or unauthorized material out of public GitHub.
 
 ### REPORT.md
 
@@ -117,4 +125,4 @@ Include all of the following, with the available logs and checks linked by archi
 10. JSON and TikZ consistency, compilation, SVG conversion, and graphical inspection results.
 11. Outstanding scientific and technical issues and verification that could not be performed.
 12. Archive contents, missing artifacts, transcript fidelity, and relevant redactions.
-13. Candidate status, unresolved deficiencies if any, and researcher review before submission.
+13. Candidate status, unresolved deficiencies if any, and researcher review before preparing public materials.

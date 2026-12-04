@@ -10,7 +10,7 @@ This repository maintains each skill's instructions and templates. Distribution 
 
 | Skill | Version | Status | Distribution |
 | --- | --- | --- | --- |
-| [`geometry-authoring`](skills/geometry-authoring/) | 0.2.0 | Public preview | [Download and provenance](skills/geometry-authoring/README.md#distribution-history) |
+| [Geometry Authoring](skills/geometry-authoring/) | 0.3.0 | Pre-release | [Package status](skills/geometry-authoring/README.md#use-the-zip) |
 
 See each skill's `README.md` for use, installation, and how to assemble its contributor ZIP.
 
