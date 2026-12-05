@@ -1,0 +1,11 @@
+# Submit a CIVITA Geometry ZIP
+
+Use this prompt with a coding agent that has access to the completed Geometry Authoring Skill ZIP and the researcher's GitHub session.
+
+1. Locate the supplied ZIP. Read the current [private archive contribution instructions](https://github.com/civita-network/civita-geometry-submissions/blob/main/CONTRIBUTING.md). Verify the authenticated account has authorized submission access and can create a dedicated branch and PR. Stop if access cannot be verified.
+2. Inspect the ZIP without executing its contents. Apply the repository's archive checks and verify that `geometry.json`, `geometry.tex`, `INTERACTION.md`, and `REPORT.md` are readable files at the archive root. Report problems without editing the ZIP.
+3. Fetch current authoritative `main` and prepare a dedicated branch. Choose a unique lowercase filename using `<lastname>_<YYYY>_<MM>_<DD>_<n>_<geometry_name>.zip`, where `n` is a positive sequence number. Check for collisions on current `main`. Every revision uses a new filename.
+4. Copy the original ZIP under `submissions/` with the selected filename. Compare SHA-256 checksums of the original and copied bytes. Verify that the branch diff adds exactly that file.
+5. Present the repository, branch, proposed filename, checksum, and file changes. Explain that all authorized CIVITA working group members and maintainers may inspect and download the complete package. Ask the researcher to review the archive and confirm their authority to share its contents. Obtain explicit authorization before pushing the ZIP or opening the PR.
+6. Push the authorized branch and open a ready-for-review PR to `civita-network/civita-geometry-submissions:main`. Follow current repository instructions for automatic merging. If they require enabling native auto-merge on the PR, enable it only with the researcher's authorization.
+7. Monitor administrative validation and merge status. Report the PR URL, archive path, SHA-256, and merge commit when available. Verify the archived bytes against the original checksum. Report any failed checks or access limitations. An administrative merge acknowledges receipt and archival. Scientific review, identifier allocation, and integration are separate. Make no changes to `civita-schema`.

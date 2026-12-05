@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Skill name | `geometry-authoring` |
-| Version | 0.3.0, pre-release |
+| Version | 0.4.0, pre-release |
 | Scope | Candidate generic geometry types and four-view TikZ figures |
 | Contributor distribution | Self-contained ZIP compatible with the [Agent Skills specification](https://agentskills.io/specification) |
 
-The skill checks whether both CIVITA geometry libraries already cover the request, asks the researcher to confirm the complete definition, and prepares a candidate geometry, four-view figure, and verification package. It uses the authoritative geometry rules and the official validator bundled at a recorded revision. The researcher reviews the working ZIP privately and prepares a public GitHub pull request. CIVITA maintainers decide scientific approval.
+The skill checks whether both CIVITA geometry libraries already cover the request, asks the researcher to confirm the complete definition, and prepares a candidate geometry, four-view figure, and verification package. It uses the authoritative geometry rules and the official validator bundled at a recorded revision. The researcher reviews the complete ZIP and authorizes sharing with the CIVITA working group before submission. Scientific approval is separate from archival.
 
 ## Use the ZIP
 
@@ -15,7 +15,7 @@ Download the [v0.3.0 preview ZIP](https://raw.githubusercontent.com/civita-netwo
 
 Start with `SOURCE.md` for the exact revisions, inventory, and licensing. [SKILL.md](SKILL.md) is the maintained source on GitHub. Contributor distribution uses the assembled archive containing the reference material and validator. Read [Authoritative sources](references/authoritative-sources.md) for the exact validation commands.
 
-The private working ZIP retains the candidate JSON and TikZ source, interaction notes, verification report, and available supporting files. Follow the [Geometry contribution guide](https://github.com/civita-network/civita-schema/blob/main/CONTRIBUTING.md) to propose the unpacked library entry and figure files through a public PR. Share only authorized provenance and verification summaries. Maintainers review and decide acceptance.
+The complete ZIP includes the candidate definition, figure source, interaction record, and verification report. Authorized working group members submit it unchanged through a pull request to the [private Geometry archive](https://github.com/civita-network/civita-geometry-submissions). See the [submission instructions](https://github.com/civita-network/civita-geometry-submissions/blob/main/CONTRIBUTING.md) and the [coding-agent prompt](SUBMISSION_PROMPT.md). A successful automated merge acknowledges archival. All authorized repository members may inspect and download the package.
 
 ## Runtime and verification
 
