@@ -11,11 +11,11 @@ The skill checks whether both CIVITA geometry libraries already cover the reques
 
 ## Use the ZIP
 
-Download the [v0.3.0 preview ZIP](https://raw.githubusercontent.com/civita-network/civita-skills/2089b24d5a978a67af407ed29a5ac6ee650e1a51/skills/geometry-authoring/distribution/civita-geometry-authoring-v0.3.0.zip) and use it in an environment capable of extracting, inspecting, and generating ZIP archives. Attach the complete archive to a capable assistant or install the extracted `geometry-authoring/` folder as your [Agent Skills client](https://agentskills.io/clients) directs. Keep the directory name and all resources.
+Download the complete v0.4.0 preview ZIP from the CIVITA Browser and use it in an environment capable of extracting, inspecting, and generating ZIP archives. Attach the complete archive to a capable assistant or install the extracted `geometry-authoring/` folder as your [Agent Skills client](https://agentskills.io/clients) directs. Keep the directory name and all resources.
 
 Start with `SOURCE.md` for the exact revisions, inventory, and licensing. [SKILL.md](SKILL.md) is the maintained source on GitHub. Contributor distribution uses the assembled archive containing the reference material and validator. Read [Authoritative sources](references/authoritative-sources.md) for the exact validation commands.
 
-The complete ZIP includes the candidate definition, figure source, interaction record, and verification report. Authorized working group members submit it unchanged through a pull request to the [private Geometry archive](https://github.com/civita-network/civita-geometry-contributions). See the [submission instructions](https://github.com/civita-network/civita-geometry-contributions/blob/main/CONTRIBUTING.md) and the [coding-agent prompt](SUBMISSION_PROMPT.md). A successful automated merge acknowledges archival. All authorized repository members may inspect and download the package.
+The complete ZIP includes the candidate definition, figure source, interaction record, and verification report. Authorized working group members submit it unchanged through a pull request to the [private Geometry archive](https://github.com/civita-network/civita-geometry-contributions). See the [submission instructions](https://github.com/civita-network/civita-geometry-contributions/blob/main/CONTRIBUTING.md) and the [coding-agent prompt](SUBMISSION_PROMPT.md). GitHub Actions runs administrative checks. A designated maintainer verifies the submission and merges manually to acknowledge archival. All authorized repository members may inspect and download the package.
 
 ## Runtime and verification
 

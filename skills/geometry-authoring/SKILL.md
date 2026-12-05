@@ -99,7 +99,7 @@ The researcher reviews the complete archive locally and confirms authorization t
 
 Follow the [private archive contribution instructions](https://github.com/civita-network/civita-geometry-contributions/blob/main/CONTRIBUTING.md). Authorized researchers add exactly one new ZIP under `submissions/` on a dedicated branch and open a ready-for-review PR to `civita-network/civita-geometry-contributions:main`. Rename the file to `<lastname>_<YYYY>_<MM>_<DD>_<n>_<geometry_name>.zip` without altering its contents. Use a unique filename for every revision. For coding-agent assistance, use the [submission prompt](SUBMISSION_PROMPT.md).
 
-All authorized members of the private repository can inspect and download the original ZIP. An automated merge acknowledges administrative acceptance and archival. Scientific review, scientific approval, definitive identification, and Geometry Library integration are separate activities.
+All authorized members of the private repository can inspect and download the original ZIP. GitHub Actions runs administrative validation. A designated CIVITA maintainer verifies the result and merges manually. The merge acknowledges administrative acceptance and archival. Scientific review, scientific approval, definitive identification, and Geometry Library integration are separate activities.
 
 ## 8. Working evidence
 
