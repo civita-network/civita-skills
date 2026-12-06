@@ -4,7 +4,7 @@ description: Helps researchers check existing CIVITA geometry coverage and prepa
 license: CC-BY-4.0 for instructions and documentation, MIT for original templates. See README.md.
 compatibility: Requires a compatible LLM environment that can extract, inspect, and generate ZIP archives. Official candidate validation uses Node.js 24 LTS and the locked dependencies. Figure compilation uses LaTeX with TikZ, and SVG conversion uses pdftocairo.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   status: "pre-release"
   project: "CIVITA"
   repository: "https://github.com/civita-network/civita-skills"
@@ -12,7 +12,7 @@ metadata:
 
 # CIVITA Geometry Authoring Skill
 
-Version 0.4.0, pre-release. Start from the CIVITA distribution ZIP. Help the researcher decide whether they need a new generic geometry type. If they do, deliver a complete Geometry ZIP for their review and explain how authorized CIVITA working group members can submit it to the private archive.
+Version 0.5.0, pre-release. Start from the CIVITA distribution ZIP. Help the researcher decide whether they need a new generic geometry type. If they do, deliver a complete Geometry ZIP for their review and explain how authorized CIVITA working group members can submit it to the private archive.
 
 ## 1. Read the bundled specifications
 
@@ -79,7 +79,9 @@ Use [the JSON template](assets/geometry-template.json) for structure and the bun
 
 ## 6. Assemble and deliver a private working ZIP
 
-Save `civita_geometry_<geometry_name>.zip` with the following names at its root. Include only artifacts actually created or supplied.
+Generate the ZIP filename automatically as `<lastname>_<YYYY>_<MM>_<DD>_<n>_<resource_name>.zip`. Use the researcher's confirmed surname in lowercase ASCII letters with underscores between parts, the actual packaging date, a positive sequence number starting at 1, and the lowercase underscore-separated Geometry name as the resource name. Ask for the surname or its ASCII spelling when needed. Use the next available number for revisions or collisions. For example, `cusatis_2026_12_06_1_hollow_truncated_cone.zip`.
+
+Include only artifacts actually created or supplied, using the following paths.
 
 | Path | Contents |
 | --- | --- |
@@ -97,9 +99,9 @@ The researcher reviews the complete archive locally and confirms authorization t
 
 ## 7. Submit the unchanged ZIP to the private archive
 
-Follow the [private archive contribution instructions](https://github.com/civita-network/civita-geometry-contributions/blob/main/CONTRIBUTING.md). Authorized researchers add exactly one new ZIP under `submissions/` on a dedicated branch and open a ready-for-review PR to `civita-network/civita-geometry-contributions:main`. Rename the file to `<lastname>_<YYYY>_<MM>_<DD>_<n>_<geometry_name>.zip` without altering its contents. Use a unique filename for every revision. For coding-agent assistance, use the [submission prompt](SUBMISSION_PROMPT.md).
+Follow the [private archive contribution instructions](https://github.com/civita-network/civita-contributions/blob/main/CONTRIBUTING.md). Authorized researchers add exactly one new ZIP under `civita-geometry-contributions/submissions/` on a dedicated branch and open a ready-for-review PR to `civita-network/civita-contributions:main`. Use the generated name and preserve the original ZIP bytes. Use a unique filename for every revision. For coding-agent assistance, use the [submission prompt](SUBMISSION_PROMPT.md).
 
-All authorized members of the private repository can inspect and download the original ZIP. GitHub Actions runs administrative validation. A designated CIVITA maintainer verifies the result and merges manually. The merge acknowledges administrative acceptance and archival. Scientific review, scientific approval, definitive identification, and Geometry Library integration are separate activities.
+All authorized members of the private repository can inspect and download the original ZIP. GitHub Actions runs administrative validation. A designated CIVITA maintainer verifies the result and merges manually. The merge acknowledges administrative acceptance and archival. Scientific review, scientific approval, definitive identification, Geometry Library integration, and formal release are separate activities.
 
 ## 8. Working evidence
 
