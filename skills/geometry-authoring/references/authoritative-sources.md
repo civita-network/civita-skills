@@ -4,13 +4,13 @@ Read the bundled `SOURCE.md` first. The scientific references in `references/civ
 
 | Bundled file or group | Use |
 | --- | --- |
-| `geometry_library.json` and `geometry_library.schema.json` | Approved generic types, global and validation conventions, and structural requirements for a candidate. |
-| `standard_geometry_library.json` and `standard_geometry_library.schema.json` | Existing standardized configurations and their definitions. Check the library alongside the generic types for coverage. |
+| `libraries/geometry/geometry_library.json` and `libraries/geometry/geometry_library.schema.json` | Approved generic types, global and validation conventions, and structural requirements for a candidate. |
+| `libraries/geometry/standard_geometry_library.json` and `libraries/geometry/standard_geometry_library.schema.json` | Existing standardized configurations and their definitions. Check the library alongside the generic types for coverage. |
 | `metadata.schema.json` | Shared specification metadata used to compile the library schemas. |
-| `geometry_figure_design_standard.json` | Frame, projections, layout, dimensioning, and style requirements for the figure. |
-| `figures/geometries/tikz/civita_geometry_style.tex` | The official style used by `geometry.tex`. Copy it unmodified beside the candidate source for compilation. |
-| `figures/geometries/tikz/{name}.tex` | Approved source examples. See [Authoring examples](authoring-examples.md). |
-| `README.md` | Geometry conventions and the authoritative candidate validation procedure. |
+| `libraries/geometry/geometry_figure_design_standard.json` | Frame, projections, layout, dimensioning, and style requirements for the figure. |
+| `libraries/geometry/figures/tikz/civita_geometry_style.tex` | The official style used by `geometry.tex`. Copy it unmodified beside the candidate source for compilation. |
+| `libraries/geometry/figures/tikz/{name}.tex` | Approved source examples. See [Authoring examples](authoring-examples.md). |
+| `libraries/geometry/README.md` | Geometry conventions and the authoritative candidate validation procedure. |
 | `scripts/geometry_library_validation.mjs`, `package.json`, `package-lock.json` | Official structural, semantic, and instance checks and their pinned dependencies. |
 | `LICENSING.md`, `LICENSE`, `LICENSE-CC0` | Terms for CIVITA scientific, technical, and figure resources. |
 
@@ -20,7 +20,7 @@ Use the authoritative schema, conventions, and figure design standard for requir
 
 Work from the extracted `geometry-authoring/references/civita-schema/` directory with Node.js 24 LTS. If the bundled `node_modules` is available, the locked packages can be resolved locally. Otherwise run `npm ci` there using the bundled lockfile. If your execution environment cannot install or resolve the dependencies, record the actual failure and mark official validation incomplete.
 
-1. Follow **Candidate validation without figure files** in the bundled authoritative `README.md`. Run its exact Node command with the absolute path to `geometry.json`, outside the reference directory. Its `JSON.parse` step verifies syntax. It guards against an existing geometry name and calls `validateGeometryLibraries` with the candidate inserted into the generic library in memory. Save the command, runtime, exit status, and output. See the [published procedure](https://github.com/civita-network/civita-schema/blob/ec6e381f85d6ed24cbb9e47b8ed070616954d7e0/README.md#candidate-validation-without-figure-files).
+1. Follow **Candidate validation without figure files** in the bundled authoritative `libraries/geometry/README.md`. Run its exact Node command with the absolute path to `geometry.json`, outside the reference directory. Its `JSON.parse` step verifies syntax. It guards against an existing geometry name and calls `validateGeometryLibraries` with the candidate inserted into the generic library in memory. Save the command, runtime, exit status, and output. The [procedure for the earlier distribution](https://github.com/civita-network/civita-schema/blob/ec6e381f85d6ed24cbb9e47b8ed070616954d7e0/README.md#candidate-validation-without-figure-files) is preserved at its published revision.
 2. After structure and semantics pass, call the official `validateGeometryInstance` with representative synthetic combinations. Cover valid and invalid values, including fractional integer values when applicable, bounds, and geometric constraints. Check inclusive constraint equality when it is admissible. Use one or more cases just outside the permitted domain and verify the expected diagnostic. Report any scientific invalidity that the approved model cannot express.
 3. Save the actual inputs and results. Keep these checks separate from JSON/TikZ consistency, compilation, and visual inspection. The full `npm run validate:geometry` is a repository check that needs rendered figures and complete Git history. The distribution carries the candidate-validation module and its dependencies.
 
@@ -36,7 +36,7 @@ import { readJson, validateGeometryInstance } from "./scripts/geometry_library_v
 const [candidatePath, casesPath] = process.argv.slice(2);
 const candidate = JSON.parse(readFileSync(candidatePath, "utf8"));
 const cases = JSON.parse(readFileSync(casesPath, "utf8"));
-const library = readJson("geometry_library.json");
+const library = readJson("libraries/geometry/geometry_library.json");
 if (Object.hasOwn(library.geometries, candidate.name)) {
   throw new Error(`Candidate name already exists: ${candidate.name}`);
 }

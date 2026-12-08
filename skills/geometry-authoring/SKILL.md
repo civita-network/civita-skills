@@ -4,7 +4,7 @@ description: Helps researchers check existing CIVITA geometry coverage and prepa
 license: CC-BY-4.0 for instructions and documentation, MIT for original templates. See README.md.
 compatibility: Requires a compatible LLM environment that can extract, inspect, and generate ZIP archives. Official candidate validation uses Node.js 24 LTS and the locked dependencies. Figure compilation uses LaTeX with TikZ, and SVG conversion uses pdftocairo.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   status: "pre-release"
   project: "CIVITA"
   repository: "https://github.com/civita-network/civita-skills"
@@ -12,12 +12,12 @@ metadata:
 
 # CIVITA Geometry Authoring Skill
 
-Version 0.5.0, pre-release. Start from the CIVITA distribution ZIP. Help the researcher decide whether they need a new generic geometry type. If they do, deliver a complete Geometry ZIP for their review and explain how authorized CIVITA working group members can submit it to the private archive.
+Version 0.6.0, pre-release. Start from the CIVITA distribution ZIP. Help the researcher decide whether they need a new generic geometry type. If they do, deliver a complete Geometry ZIP for their review and explain how authorized CIVITA working group members can submit it to the private archive.
 
 ## 1. Read the bundled specifications
 
 1. Extract and inspect the distribution ZIP. Read this file and the package's `SOURCE.md` for the skill and scientific source revisions, file inventory, and terms.
-2. Locate and inspect the required files in `references/civita-schema/`. Read both geometry libraries, both library schemas and metadata schema, the geometry conventions and validation instructions in the authoritative README, the figure design standard, the shared TikZ style, and relevant approved TikZ sources. Use [Authoritative sources](references/authoritative-sources.md) to locate the resources and validation commands.
+2. Locate and inspect the required files in `references/civita-schema/`. Read both geometry libraries, both library schemas and metadata schema, the geometry conventions and validation instructions in the authoritative `libraries/geometry/README.md`, the figure design standard, the shared TikZ style, and relevant approved TikZ sources. Use [Authoritative sources](references/authoritative-sources.md) to locate the resources and validation commands.
 3. Identify missing or unreadable resources. Use the coherent bundled revision as the working baseline. Internet access is optional. If you check for newer specifications, report any newer revision and identify the complete revision actually used. Keep the files from each revision together.
 4. If an essential file is missing, try authorized retrieval of that revision or ask the researcher for the matching file. Report any checks that remain incomplete. Treat inferred requirements as hypotheses and pause work that needs unavailable evidence. Use the official shared style for final CIVITA figures. Clearly label and separate any exploratory preview made without it.
 
@@ -33,7 +33,7 @@ The authoritative specifications govern field definitions, conventions, and inte
 
 ## 3. Write geometry.json
 
-Use [the JSON template](assets/geometry-template.json) for structure and the bundled `geometry_library.schema.json` for requirements. Write one entry using the confirmed definition. Fill `geometry_type_id` with the provisional `GLOB-GEO0000`, `version` with `1.0.0`, and `reference_system.figure.path` with `figures/geometries/generated/{name}.svg`.
+Use [the JSON template](assets/geometry-template.json) for structure and the bundled `libraries/geometry/geometry_library.schema.json` for requirements. Write one entry using the confirmed definition. Fill `geometry_type_id` with the provisional `GLOB-GEO0000`, `version` with `1.0.0`, and `reference_system.figure.path` with `libraries/geometry/figures/generated/{name}.svg`.
 
 - **Entry and frame.** Supply `name`, `display_name`, `description`, `reference_system`, and `parameters` along with the provisional identity. Define a right-handed Cartesian frame with an identifiable origin and positive x, y, and z directions. Use the existing structured `profile_convention` for a planar profile and its normal extrusion when applicable. Describe shape-specific details using prose fields ending in `_convention`, such as `stacking_convention` for repeated layers. Structured repetition, transformations, and new schema fields are outside the approved representation.
 - **Independent parameters.** Each has `name`, `required`, `type`, and `description`. Use lowercase_with_underscores names and reuse a shared name only for the same meaning. Describe what the parameter measures and its reference axis or feature. Both `number` and `integer` require an explicit `unit` and permit the same inclusive and exclusive numerical bounds. Integer bounds must admit an integer. Integer values and defaults must be finite integers without rounding, truncation, or coercion. Use `"1"` for dimensionless quantities and counts, `mm` for lengths, and explicit angular units for angles. A categorical `string` requires a nonempty `enum` of unique lowercase_with_underscores values and has no unit or bounds. Only optional parameters may have a default, which must conform to the type, bounds, or enumeration.

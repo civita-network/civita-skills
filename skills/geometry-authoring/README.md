@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Skill name | `geometry-authoring` |
-| Version | 0.5.0, pre-release |
+| Version | 0.6.0, pre-release |
 | Scope | Candidate generic geometry types and four-view TikZ figures |
 | Contributor distribution | Self-contained ZIP compatible with the [Agent Skills specification](https://agentskills.io/specification) |
 
@@ -11,7 +11,7 @@ The skill checks whether both CIVITA geometry libraries already cover the reques
 
 ## Use the ZIP
 
-Download the complete v0.5.0 preview ZIP from the CIVITA Browser and use it in an environment capable of extracting, inspecting, and generating ZIP archives. Attach the complete archive to a capable assistant or install the extracted `geometry-authoring/` folder as your [Agent Skills client](https://agentskills.io/clients) directs. Keep the directory name and all resources.
+The v0.6.0 source uses the relocated specifications. The published v0.5.0 package remains available until the new bundle is published. Download the complete v0.5.0 preview ZIP from the CIVITA Browser and use it in an environment capable of extracting, inspecting, and generating ZIP archives. Attach the complete archive to a capable assistant or install the extracted `geometry-authoring/` folder as your [Agent Skills client](https://agentskills.io/clients) directs. Keep the directory name and all resources.
 
 Start with `SOURCE.md` for the exact revisions, inventory, and licensing. [SKILL.md](SKILL.md) is the maintained source on GitHub. Contributor distribution uses the assembled archive containing the reference material and validator. Read [Authoritative sources](references/authoritative-sources.md) for the exact validation commands.
 

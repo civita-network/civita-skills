@@ -7,7 +7,7 @@
   "reference_system": {
     "type": "right_handed_cartesian",
     "figure": {
-      "path": "figures/geometries/generated/{{geometry_name}}.svg"
+      "path": "libraries/geometry/figures/generated/{{geometry_name}}.svg"
     },
     "origin": "{{Identifiable point marked O in the figure, with the extent of the solid relative to O where helpful.}}",
     "x_axis": "{{Geometric meaning of the positive x direction.}}",
