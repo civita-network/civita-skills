@@ -11,7 +11,7 @@ The skill checks whether both CIVITA geometry libraries already cover the reques
 
 ## Use the ZIP
 
-The v0.6.0 source uses the relocated specifications. The published v0.5.0 package remains available until the new bundle is published. Download the complete v0.5.0 preview ZIP from the CIVITA Browser and use it in an environment capable of extracting, inspecting, and generating ZIP archives. Attach the complete archive to a capable assistant or install the extracted `geometry-authoring/` folder as your [Agent Skills client](https://agentskills.io/clients) directs. Keep the directory name and all resources.
+Download the complete v0.6.0 preview ZIP from the CIVITA Browser and use it in an environment capable of extracting, inspecting, and generating ZIP archives. Attach the complete archive to a capable assistant or install the extracted `geometry-authoring/` folder as your [Agent Skills client](https://agentskills.io/clients) directs. Keep the directory name and all resources.
 
 Start with `SOURCE.md` for the exact revisions, inventory, and licensing. [SKILL.md](SKILL.md) is the maintained source on GitHub. Contributor distribution uses the assembled archive containing the reference material and validator. Read [Authoritative sources](references/authoritative-sources.md) for the exact validation commands.
 
