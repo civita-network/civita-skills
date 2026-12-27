@@ -1,0 +1,338 @@
+{
+  "metadata": {
+    "id": "civita.skills.test_candidate_package",
+    "title": "CIVITA Test candidate package specification",
+    "description": "Layout, naming and content requirements of the private ZIP produced by the CIVITA Test Authoring Skill for one candidate canonical test type. Derived from the approved Test Authoring Master Prompt V4 (TA-001 to TA-027), the CIVITA Test Figure Design Standard (CIVITA-ADR-EDB-0017, TF-D01 to TF-D16) and the CIVITA contribution archive conventions (CIVITA-ADR-0015, CIVITA-ADR-0016).",
+    "version": "1.0.0",
+    "status": "pre-release",
+    "repository": "https://github.com/civita-network/civita-skills",
+    "path": "skills/test-development/references/candidate_package_specification.json",
+    "scope_note": "Administrative package convention for candidate contributions. It is not a scientific schema, does not change the Tests entity, and administrative conformance is not scientific approval."
+  },
+  "filename": {
+    "pattern": "^(?<lastname>[a-z]+(?:_[a-z]+)*)_(?<year>[0-9]{4})_(?<month>[0-9]{2})_(?<day>[0-9]{2})_(?<sequence>[1-9][0-9]*)_(?<test_name>[a-z][a-z0-9]*(?:_[a-z0-9]+)*)\\.zip$",
+    "template": "<lastname>_<YYYY>_<MM>_<DD>_<n>_<test_name>.zip",
+    "rules": [
+      "lastname: the contributor's confirmed surname in lowercase ASCII letters; underscores separate surname parts.",
+      "YYYY_MM_DD: the actual packing date, a valid calendar date.",
+      "n: positive sequence number starting at 1; increment for revisions and filename collisions.",
+      "test_name: the exact proposed canonical identifier of the test type (TST-03 naming convention), equal to manifest.resource_name and test_type.json term."
+    ],
+    "example": "researcher_2026_12_27_1_example_test_type.zip"
+  },
+  "canonical_identifier_pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$",
+  "archive": {
+    "single_candidate": true,
+    "root": "Files are stored at archive-root-relative paths; there is no enclosing folder.",
+    "closed_layout": "Every file must be a mandatory, conditionally required or optional path listed below.",
+    "manifest_inventory": "manifest.json inventories every other file with its exact byte size and SHA-256.",
+    "excluded_content": [
+      "executable scripts, macros, binaries and other executable validation artifacts (TA-024)",
+      "nested archives",
+      "credentials, unrelated personal information, restricted governance records, copyrighted standard text and unauthorized third-party material",
+      "empty directories and placeholders"
+    ],
+    "excluded_extensions": [
+      ".app",
+      ".bat",
+      ".bin",
+      ".cjs",
+      ".class",
+      ".cmd",
+      ".com",
+      ".dll",
+      ".docm",
+      ".dylib",
+      ".exe",
+      ".gz",
+      ".ipynb",
+      ".jar",
+      ".js",
+      ".mjs",
+      ".msi",
+      ".php",
+      ".pl",
+      ".ps1",
+      ".py",
+      ".pyc",
+      ".rar",
+      ".rb",
+      ".scr",
+      ".sh",
+      ".so",
+      ".tar",
+      ".tgz",
+      ".ts",
+      ".vbs",
+      ".xlsm",
+      ".7z",
+      ".zip"
+    ]
+  },
+  "mandatory": [
+    {
+      "path": "manifest.json",
+      "content": "Administrative manifest; see the manifest section."
+    },
+    {
+      "path": "scientific_definition.md",
+      "content": "Standalone scientific specification: canonical name, purpose, scope and boundaries, aliases with purpose-specific evidence or an explicit empty list, applicable standards with status and evidence, specimen applicability, minimal parameters with units and constraints, local semantic criteria or explicit none, figure reference and parameter-to-panel coverage, representative examples, evidence matrix, bibliography, downstream and dataset lead summaries, limitations and dependencies."
+    },
+    {
+      "path": "scientific_decisions.md",
+      "content": "Standalone decision record under stable decision IDs, with latest agreements, alternatives, rationale, evidence, superseded decisions, unresolved or deferred matters and the distinction between contributor confirmation, scientific approval and implementation authorization."
+    },
+    {
+      "path": "INTERACTION.md",
+      "content": "Mandatory chronological authoring interaction record (TA-015a) with declared fidelity Verbatim, Reconstructed or Incomplete, cutoff and redactions. A verbatim transcript is not required."
+    },
+    {
+      "path": "test_type.json",
+      "content": "One Test Types vocabulary entry with exactly term, definition, aliases and schema."
+    },
+    {
+      "path": "test_parameters.schema.json",
+      "content": "Candidate definition object for tests.schema.json#/$defs/test_types/$defs/<term>, constraining parameters and test_standard only."
+    },
+    {
+      "path": "standards.json",
+      "content": "Candidate standards catalogue keyed by designation; {} when no standard applies."
+    },
+    {
+      "path": "validation_examples.json",
+      "content": "Synthetic fragment_cases and complete_record_examples with expected outcomes and independently specified reasons."
+    },
+    {
+      "path": "downstream_development_requirements.json",
+      "content": "Qualitative downstream component requirements inventory (TA-001 as revised by TA-025); [] permitted with explanation in scientific_definition.md."
+    },
+    {
+      "path": "candidate_datasets.json",
+      "content": "Incidental experimental dataset leads (TA-002); [] permitted with explanation in scientific_definition.md."
+    },
+    {
+      "path": "figures/{term}.tex",
+      "content": "Authoritative editable TikZ source of the illustration, following the CIVITA Test Figure Design Standard and loading civita_geometry_style.tex and civita_test_style.tex."
+    },
+    {
+      "path": "figures/{term}.pdf",
+      "content": "PDF compiled from figures/{term}.tex with shell escape disabled."
+    },
+    {
+      "path": "figures/{term}.svg",
+      "content": "SVG converted from figures/{term}.pdf with pdftocairo."
+    },
+    {
+      "path": "figures/civita_test_style.tex",
+      "content": "Authoritative shared Test style, copied unchanged.",
+      "unchanged_copy_of": "civita-experimental-database-schema test-figures/tikz/civita_test_style.tex",
+      "accepted_sha256": [
+        "ad6b417f3811040f69830e28ce5d99ba0b0689446a5c5a10b75363a97f00d63a"
+      ]
+    },
+    {
+      "path": "figures/civita_geometry_style.tex",
+      "content": "Pinned CIVITA geometry style, copied unchanged.",
+      "unchanged_copy_of": "civita-experimental-database-schema test-figures/tikz/civita_geometry_style.tex",
+      "accepted_sha256": [
+        "e37a9da3a82c7c8c5b90fc5a074a0d56af1624015ce58494deb72859a151b205"
+      ]
+    },
+    {
+      "path": "figures/README.md",
+      "content": "Figure documentation: build commands and toolchain, TF-D13 caption, panel (d) choice and justification (TF-D02 R1), parameter-to-panel coverage table, TF-D16 self-check including the TF-D06 non-prescription statement, and rendered inspection record."
+    }
+  ],
+  "conditionally_required": [
+    {
+      "condition": "manifest.json contains an audit object (audit-revised candidate, TA-026).",
+      "paths": [
+        {
+          "path": "audit_resolution.md",
+          "content": "Identity of the audited predecessor ZIP and audit report, disposition of every candidate finding with rationale, agreement evidence, affected artifacts and verification results."
+        },
+        {
+          "path": "audit/{audit_report_filename}",
+          "content": "Unmodified copy of the independent audit report named in manifest.audit.audit_report.filename, whose SHA-256 equals manifest.audit.audit_report.sha256."
+        }
+      ]
+    }
+  ],
+  "optional": [
+    {
+      "path": "inputs/",
+      "content": "Relevant original researcher-provided files authorized for inclusion."
+    },
+    {
+      "path": "validation/",
+      "content": "Actual logs, nonexecutable reproduction instructions and other verification evidence."
+    },
+    {
+      "path": "prompts/",
+      "content": "Exact authoring or auditing prompt used, when not identified by an immutable published skill reference (TA-023)."
+    }
+  ],
+  "manifest": {
+    "required_properties": {
+      "resource_name": "Proposed canonical identifier; equal to test_type.json term and the filename test_name.",
+      "resource_category": "The constant \"test\".",
+      "contributor_surname": "Confirmed surname as used in the filename.",
+      "packing_date": "Actual packing date, YYYY-MM-DD, as used in the filename.",
+      "sequence": "Positive integer, as used in the filename.",
+      "original_archive_filename": "The package filename.",
+      "candidate_status": "Plain statement that this is a researcher-confirmed candidate, not institutional approval.",
+      "provenance": "Object: AI platform and model when reliably known, skill or prompt identity and hash, authoritative source revisions and paths actually read.",
+      "approval_evidence": "Object: researcher confirmation request and reply (exact where available), reviewed artifact identity, and statements that scientific approval, sharing and integration authorization are not inferred unless separately granted.",
+      "interaction": "Object with fidelity (Verbatim, Reconstructed or Incomplete) and a cutoff or redaction summary or a reference to INTERACTION.md.",
+      "inventory": "Array of {path, bytes, sha256} for every file except manifest.json."
+    },
+    "conditional_properties": {
+      "audit": "Required for an audit-revised candidate: {predecessor_archive: {filename, sha256}, audit_report: {filename, sha256}, resolution: \"audit_resolution.md\"}."
+    },
+    "prohibited_properties": [
+      "authoring_pathway"
+    ],
+    "interaction_fidelity_values": [
+      "Verbatim",
+      "Reconstructed",
+      "Incomplete"
+    ]
+  },
+  "fragments": {
+    "test_type.json": {
+      "properties": [
+        "term",
+        "definition",
+        "aliases",
+        "schema"
+      ],
+      "alias_properties": [
+        "alias",
+        "ambiguous"
+      ],
+      "schema_pointer": "tests.schema.json#/$defs/test_types/$defs/{term}"
+    },
+    "test_parameters.schema.json": {
+      "required": [
+        "type",
+        "description",
+        "properties"
+      ],
+      "type": "object",
+      "properties": [
+        "parameters",
+        "test_standard"
+      ],
+      "parameters": "false for a zero-parameter definition, otherwise an object schema with type object and additionalProperties false",
+      "test_standard": "false, or {enum: [designations]} whose designations equal the keys of standards.json"
+    },
+    "standards.json": {
+      "entry_properties": {
+        "status": "required: active, withdrawn or unknown",
+        "title": "optional string"
+      }
+    },
+    "validation_examples.json": {
+      "collections": [
+        "fragment_cases",
+        "complete_record_examples"
+      ],
+      "case_required": {
+        "id": "unique string",
+        "expected_valid": "boolean",
+        "fragment_input": "input object",
+        "complete_record": "record object",
+        "invalid_reason": "reason string when expected_valid is false"
+      }
+    },
+    "downstream_development_requirements.json": {
+      "type": "array",
+      "entry_required": [
+        "entity",
+        "proposed_component",
+        "function",
+        "reason_needed",
+        "test_context",
+        "dependency"
+      ],
+      "entry_optional": [
+        "evidence",
+        "notes"
+      ]
+    },
+    "candidate_datasets.json": {
+      "type": "array",
+      "entry_required": [
+        "citation",
+        "doi",
+        "source_url",
+        "canonical_test_type",
+        "test_type_status",
+        "experimental_program",
+        "data_description",
+        "data_form",
+        "evidence_location",
+        "access_status",
+        "rights_status",
+        "dataset_url",
+        "civita_coverage",
+        "coverage_evidence",
+        "checked_date",
+        "notes"
+      ],
+      "nullable": [
+        "doi",
+        "source_url",
+        "dataset_url"
+      ],
+      "test_type_status_values": [
+        "proposed",
+        "approved"
+      ],
+      "civita_coverage_values": [
+        "already_included",
+        "not_found_in_search",
+        "unknown"
+      ]
+    }
+  },
+  "figure_requirements": {
+    "standard": "CIVITA Test Figure Design Standard, civita-experimental-database-schema test-figures/test_figure_design_standard.json (draft 1.0.0, CIVITA-ADR-EDB-0017)",
+    "fixed_panel_titles": [
+      "(a) Experimental Configuration",
+      "(b) Geometric Reference",
+      "(c) Actions and Boundary Conditions"
+    ],
+    "panel_d_title_prefix": "(d) ",
+    "source_inputs": [
+      "civita_geometry_style.tex",
+      "civita_test_style.tex"
+    ],
+    "forbidden_tex_primitives": [
+      "\\write18",
+      "\\immediate\\write",
+      "\\openout",
+      "\\openin",
+      "\\directlua",
+      "\\ShellEscape",
+      "\\usepackage{shellesc}"
+    ],
+    "readme_required_markers": [
+      "Illustrative configuration of the test type `{term}`",
+      "Not prescribed:",
+      "Symbols:",
+      "TF-D16"
+    ],
+    "build": [
+      "SOURCE_DATE_EPOCH=0 pdflatex -halt-on-error -no-shell-escape -interaction=nonstopmode {term}.tex",
+      "pdftocairo -svg {term}.pdf {term}.svg"
+    ],
+    "png": "Not part of the figure deliverables; an optional preview belongs in validation/.",
+    "automated_graphical_validation": "Deferred (GA-11). Administrative checks cover file presence, format signatures, style integrity, panel titles in the source and required README markers only.",
+    "style_revision": "civita-experimental-database-schema 3bd8bdb17b4ab9bcaab65d69ac016602b51f9f63 (accepted_sha256 values are extended only when the authoritative styles change)"
+  },
+  "independent_audit": {
+    "required_for_submission": false,
+    "audit_report_location": "A preliminary audit is optional. When it is performed and resolved, the revised package carries audit_resolution.md and an unmodified copy of the report under audit/; the audited predecessor ZIP and the original report remain unchanged outside the package."
+  }
+}

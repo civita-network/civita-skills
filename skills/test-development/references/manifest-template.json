@@ -1,0 +1,52 @@
+{
+  "resource_name": "example_test_type",
+  "resource_category": "test",
+  "contributor_surname": "researcher",
+  "packing_date": "2026-12-27",
+  "sequence": 1,
+  "original_archive_filename": "researcher_2026_12_27_1_example_test_type.zip",
+  "candidate_status": "Researcher-confirmed private candidate. Not CIVITA scientific approval, sharing authorization or integration authorization unless separately recorded.",
+  "provenance": {
+    "ai_platform": "unknown",
+    "ai_model": "unknown",
+    "skill": {
+      "name": "CIVITA Test Development Skill",
+      "version": "0.1.0",
+      "distribution": "civita-test-development-v0.1.0.zip",
+      "distribution_sha256": "<SHA-256 of the downloaded skill ZIP, or unknown>"
+    },
+    "public_sources": [
+      {
+        "repository": "civita-network/civita-experimental-database-schema",
+        "revision": "<full commit actually used>",
+        "paths": ["TESTS_ENTITY.md", "tests.schema.json"],
+        "inspection": "files read"
+      }
+    ],
+    "tools": "<compilers, converters and validators actually used, with versions>"
+  },
+  "approval_evidence": {
+    "consolidated_candidate_confirmation": {
+      "date": "2026-12-27",
+      "exact_request": "<approval request as presented>",
+      "exact_reply": "<researcher reply>",
+      "reviewed_payloads": [
+        {"path": "scientific_definition.md", "bytes": 0, "sha256": "<SHA-256>"}
+      ]
+    },
+    "post_approval_changes_allowed": ["INTERACTION.md", "scientific_decisions.md", "manifest.json"],
+    "formal_scientific_approval": "not inferred",
+    "integration_authorization": "not granted",
+    "sharing_authorization": "<scope authorized by the researcher, or not granted>"
+  },
+  "interaction": {
+    "fidelity": "Reconstructed",
+    "summary": "<cutoff, gaps and redactions affecting interpretation, or a reference to INTERACTION.md>"
+  },
+  "checks": {
+    "author_side": "<checks actually performed, commands, versions and results; checks not performed and why>"
+  },
+  "inventory": [
+    {"path": "scientific_definition.md", "bytes": 0, "sha256": "<SHA-256>"}
+  ]
+}
