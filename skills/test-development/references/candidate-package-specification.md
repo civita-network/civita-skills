@@ -10,7 +10,7 @@ The Test Authoring Skill produces one private ZIP for one candidate canonical te
 
 - `lastname`: the contributor's confirmed surname in lowercase ASCII letters, with underscores between surname parts.
 - `YYYY_MM_DD`: the actual packing date.
-- `n`: a positive sequence number starting at 1. Increment it for every revision and to resolve collisions. Never reuse or overwrite an earlier archive.
+- `n`: a positive sequence number starting at 1. Increment it for every revision and to resolve collisions. Never reuse or overwrite an earlier archive. A submission-time rename that resolves an archive collision keeps the ZIP bytes, the surname and the test name; `manifest.json` then keeps the original filename, date and sequence.
 - `test_name`: the exact proposed canonical identifier (`^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$`, no `_test` suffix). It equals `manifest.json` `resource_name` and the `term` of `test_type.json`.
 
 Example: `researcher_2026_12_27_1_example_test_type.zip`.
