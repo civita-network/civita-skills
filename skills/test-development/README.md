@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Package | `civita-test-development` |
-| Version | 0.1.0, pre-release (public preview) |
+| Version | 0.1.1, pre-release (public preview) |
 | Skills | [Test Authoring](../test-authoring/) (`test-authoring` 0.1.0) and [Test Auditing](../test-auditing/) (`test-auditing` 0.1.0) |
 | Scope | Candidate canonical test types of the CIVITA Experimental Database Tests entity |
 | Contributor distribution | One self-contained ZIP holding both skills, compatible with the [Agent Skills specification](https://agentskills.io/specification) |
@@ -41,7 +41,7 @@ The skills are written for any capable LLM environment and depend on no particul
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.1.0 | December 27, 2026 | Initial public preview, pre-release | [Download ZIP](https://raw.githubusercontent.com/civita-network/civita-skills/94da0c99714e55c29af210898f95081178caaf0e/skills/test-development/distribution/civita-test-development-v0.1.0.zip) | 1,653,314 bytes | `e62cc5c70f0727103aabc4ac941ca7e0b26af1da8603b4f5b74ab1bedd055cf2` | `8a4cdf1e342e5f73fe567ed40dee24154da6afb9` | `3bd8bdb17b4ab9bcaab65d69ac016602b51f9f63` | `92e94f07db167ffa8f2779a42e2611074d9aed20` |
 
-Each row identifies the shipped ZIP by an immutable archive commit and records the source commits from its `SOURCE.md`. The package version is independent of the versions and revisions of the Tests schema, the vocabularies and the figure design standards.
+Version 0.1.1 corrects the `validation_examples.json` key names of the machine-readable package specification (1.0.1), which in 0.1.0 disagreed with the Markdown specification and the skills, and notes that `synthetic_` terms are not admissible. Each row identifies the shipped ZIP by an immutable archive commit and records the source commits from its `SOURCE.md`. The package version is independent of the versions and revisions of the Tests schema, the vocabularies and the figure design standards.
 
 ## Assemble the distribution
 

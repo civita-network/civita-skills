@@ -11,8 +11,8 @@ This repository maintains each skill's instructions and templates. Distribution 
 | Skill | Version | Status | Distribution |
 | --- | --- | --- | --- |
 | [Geometry Authoring](skills/geometry-authoring/) | 0.7.0 | Pre-release | [Package status](skills/geometry-authoring/README.md#use-the-zip) |
-| [Test Authoring](skills/test-authoring/) | 0.1.0 | Pre-release | [Test Development package](skills/test-development/README.md#use-the-zip) v0.1.0 |
-| [Test Auditing](skills/test-auditing/) | 0.1.0 | Pre-release | [Test Development package](skills/test-development/README.md#use-the-zip) v0.1.0 |
+| [Test Authoring](skills/test-authoring/) | 0.1.0 | Pre-release | [Test Development package](skills/test-development/README.md#use-the-zip) v0.1.1 |
+| [Test Auditing](skills/test-auditing/) | 0.1.0 | Pre-release | [Test Development package](skills/test-development/README.md#use-the-zip) v0.1.1 |
 
 See each skill's `README.md` for use, installation, and how to assemble its contributor ZIP. The Test Authoring and Test Auditing skills are distributed together in one package assembled from [`skills/test-development/`](skills/test-development/), which holds their shared references, submission prompt and distribution; it is not itself a skill.
 

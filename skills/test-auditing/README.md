@@ -4,7 +4,7 @@
 | --- | --- |
 | Skill name | `test-auditing` |
 | Version | 0.1.0, pre-release (public preview) |
-| Package | [CIVITA Test Development Skill package](../test-development/) v0.1.0 |
+| Package | [CIVITA Test Development Skill package](../test-development/) v0.1.1 |
 
 The skill performs an optional, independent advisory audit of one Test candidate ZIP without access to the authoring session, and delivers a standalone report with separate candidate and authoring-process findings. Its instructions are in [SKILL.md](SKILL.md). It is the finalized form of the approved Test Master Prompt V4; see the [reconciliation record](../test-development/references/reconciliation.md).
 

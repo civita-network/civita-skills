@@ -1,6 +1,6 @@
 # CIVITA Test candidate package specification
 
-Version 1.0.0, pre-release. The machine-readable form is [`candidate_package_specification.json`](candidate_package_specification.json). If the two differ, the JSON governs and the discrepancy is a defect to report.
+Version 1.0.1, pre-release. The machine-readable form is [`candidate_package_specification.json`](candidate_package_specification.json). If the two differ, the JSON governs and the discrepancy is a defect to report.
 
 The Test Authoring Skill produces one private ZIP for one candidate canonical test type. The same package serves an optional independent audit, submission to the CIVITA private contribution archive, and direct inclusion by authorized CIVITA developers. The package is an administrative convention. It does not change the Tests entity, and conformance does not establish scientific approval.
 

@@ -3,7 +3,7 @@
     "id": "civita.skills.test_candidate_package",
     "title": "CIVITA Test candidate package specification",
     "description": "Layout, naming and content requirements of the private ZIP produced by the CIVITA Test Authoring Skill for one candidate canonical test type. Derived from the approved Test Authoring Master Prompt V4 (TA-001 to TA-027), the CIVITA Test Figure Design Standard (CIVITA-ADR-EDB-0017, TF-D01 to TF-D16) and the CIVITA contribution archive conventions (CIVITA-ADR-0015, CIVITA-ADR-0016).",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "status": "pre-release",
     "repository": "https://github.com/civita-network/civita-skills",
     "path": "skills/test-development/references/candidate_package_specification.json",
@@ -210,7 +210,8 @@
         "alias",
         "ambiguous"
       ],
-      "schema_pointer": "tests.schema.json#/$defs/test_types/$defs/{term}"
+      "schema_pointer": "tests.schema.json#/$defs/test_types/$defs/{term}",
+      "term_note": "Synthetic fixture terms beginning with synthetic_ are rejected by the authoritative Tests resource checks."
     },
     "test_parameters.schema.json": {
       "required": [
@@ -238,12 +239,20 @@
         "complete_record_examples"
       ],
       "case_required": {
-        "id": "unique string",
+        "id": "unique string across both collections",
         "expected_valid": "boolean",
-        "fragment_input": "input object",
-        "complete_record": "record object",
-        "invalid_reason": "reason string when expected_valid is false"
-      }
+        "reason": "violated rule or reason, required when expected_valid is false"
+      },
+      "fragment_case_required": [
+        "id",
+        "input",
+        "expected_valid"
+      ],
+      "complete_record_example_required": [
+        "id",
+        "record",
+        "expected_valid"
+      ]
     },
     "downstream_development_requirements.json": {
       "type": "array",

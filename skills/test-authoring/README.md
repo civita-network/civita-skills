@@ -4,7 +4,7 @@
 | --- | --- |
 | Skill name | `test-authoring` |
 | Version | 0.1.0, pre-release (public preview) |
-| Package | [CIVITA Test Development Skill package](../test-development/) v0.1.0 |
+| Package | [CIVITA Test Development Skill package](../test-development/) v0.1.1 |
 
 The skill guides the incremental scientific development of one candidate canonical test type, produces the standardized private candidate ZIP, and resolves the findings of an optional independent audit (Stage 4). Its instructions are in [SKILL.md](SKILL.md). It is the finalized form of the approved Test Master Prompt V4; see the [reconciliation record](../test-development/references/reconciliation.md).
 
